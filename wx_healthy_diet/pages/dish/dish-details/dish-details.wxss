@@ -1,0 +1,161 @@
+@import "../../food/food-details/food-details.wxss";
+
+.dish-title {
+  display: block;
+  margin-top: 28rpx;
+  font-size: 40rpx;
+  font-weight: 650;
+  color: #234a34;
+}
+
+.dish-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.dish-like {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  margin-top: 30rpx;
+  margin-left: 16rpx;
+  padding: 8rpx 18rpx;
+  border: 1rpx solid #dce6cf;
+  border-radius: 999rpx;
+  font-size: 21rpx;
+  color: #5f7c55;
+  background: #f4f7ec;
+}
+
+.dish-like.active {
+  border-color: #2d694c;
+  color: #2d694c;
+  background: #e9f1e3;
+}
+
+.dish-like-icon {
+  margin-right: 6rpx;
+  font-size: 24rpx;
+}
+
+.guess-section {
+  margin-top: 30rpx;
+}
+
+.guess-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.guess-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.guess-more {
+  font-size: 21rpx;
+  color: #2d694c;
+}
+
+.guess-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.guess-track {
+  display: flex;
+}
+
+.guess-card {
+  flex-shrink: 0;
+  width: 210rpx;
+  margin-right: 16rpx;
+  padding: 12rpx;
+  background: #fff;
+  border-radius: 18rpx;
+  box-shadow: 0 4rpx 14rpx rgba(41, 56, 32, 0.05);
+  box-sizing: border-box;
+}
+
+.guess-card:last-child {
+  margin-right: 0;
+}
+
+.guess-pic {
+  width: 186rpx;
+  height: 130rpx;
+  border-radius: 12rpx;
+  background: #eef0e8;
+}
+
+.guess-name {
+  display: block;
+  margin-top: 10rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  color: #40543b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.guess-meta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #8b9783;
+}
+
+.dish-sub {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 23rpx;
+  color: #8b9783;
+}
+
+.dish-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin: 24rpx 0 8rpx;
+}
+
+.dish-meta-item {
+  padding: 8rpx 18rpx;
+  border-radius: 999rpx;
+  background: #e9efe2;
+  color: #5f7c55;
+  font-size: 21rpx;
+}
+
+.dish-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #eef1e6;
+}
+
+.dish-summary-row:last-child {
+  border-bottom: 0;
+}
+
+.dish-summary-label {
+  color: #76896c;
+  font-size: 25rpx;
+}
+
+.dish-summary-value {
+  color: #35503a;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.health-button.secondary {
+  margin-top: 18rpx;
+  background: #eef3e5;
+  color: #2d694c;
+}

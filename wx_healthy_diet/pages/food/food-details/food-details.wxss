@@ -1,0 +1,211 @@
+.container {
+  padding: 30rpx;
+}
+
+.food-pic {
+  width: 100%;
+  height: 400rpx;
+  border-radius: 12rpx;
+}
+
+.service-title {
+  display: flex;
+  align-items: center;
+  margin: 30rpx 0 20rpx 0;
+}
+
+.service-icon {
+  width: 40rpx;
+  margin-right: 10rpx;
+}
+
+.service-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.food-info {
+  background: #ffffff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 营养成分表格样式 */
+.table {
+  border: 1px solid #dadada;
+  border-right: 0;
+  border-bottom: 0;
+  width: 100%;
+}
+
+.tr {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.th, .td {
+  padding: 20rpx;
+  border-bottom: 1px solid #dadada;
+  border-right: 1px solid #dadada;
+  text-align: center;
+  width: 33.33%;
+}
+
+.th {
+  font-weight: bold;
+  background-color: #f8f8f8;
+  border-bottom: 2rpx solid #eee;
+  color: #333;
+}
+
+.td {
+  background-color: #ffffff;
+}
+
+/* GI/GL表格样式 */
+.gi-table {
+  width: 100%;
+  border: 1rpx solid #eee;
+  border-radius: 8rpx;
+}
+
+.gi-tr:first-child {
+  border-bottom: 4rpx solid #eee;
+}
+
+.gi-tr {
+  display: flex;
+  width: 100%;
+}
+
+.gi-td {
+  flex: 1;
+  padding: 20rpx;
+  text-align: center;
+  border-right: 1rpx solid #eee;
+  border-bottom: 1rpx solid #eee;
+}
+
+.gi-td:last-child {
+  border-right: none;
+}
+
+.gi-tr:last-child .gi-td {
+  border-bottom: none;
+}
+
+.gi-title {
+  font-size: 28rpx;
+  color: #333;
+  margin: 30rpx 0 15rpx 0;
+  font-weight: bold;
+}
+
+.gi-th {
+  flex: 1;
+  padding: 20rpx;
+  text-align: center;
+  background-color: #f8f8f8;
+  font-weight: bold;
+  font-size: 28rpx;
+  border-right: 1rpx solid #eee;
+  border-bottom: 1rpx solid #eee;
+  color: #333;
+}
+
+.gi-th:last-child {
+  border-right: none;
+}
+
+.fixed-button {
+  width: 100%;
+  position: fixed;
+  bottom: 20px; /* 距离底部的高度，根据需要调整 */
+  text-align: center;
+}
+
+.info-item {
+  display: block;
+  margin-bottom: 10rpx;
+  color: #333;
+  font-size: 28rpx;
+}
+
+/* 修改 food-info 样式，让表格之间有更大间距 */
+.food-info .gi-table {
+  margin-bottom: 30rpx;  /* 从20rpx增加到40rpx */
+}
+
+/* 最后一个表格不需要底部间距 */
+.food-info .gi-table:last-child {
+  margin-bottom: 0rpx;
+}
+
+/* 给第二个表格添加更大的顶部间距 */
+.food-info .gi-table + .gi-table {
+  margin-top: 30rpx;  /* 从20rpx增加到40rpx */
+}
+.similar-section {
+  margin-top: 30rpx;
+}
+
+.similar-head {
+  margin-bottom: 16rpx;
+}
+
+.similar-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.similar-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.similar-track {
+  display: flex;
+}
+
+.similar-card {
+  flex-shrink: 0;
+  width: 210rpx;
+  margin-right: 16rpx;
+  padding: 12rpx;
+  background: #fff;
+  border-radius: 18rpx;
+  box-shadow: 0 4rpx 14rpx rgba(41, 56, 32, 0.05);
+  box-sizing: border-box;
+}
+
+.similar-card:last-child {
+  margin-right: 0;
+}
+
+.similar-pic {
+  width: 186rpx;
+  height: 130rpx;
+  border-radius: 12rpx;
+  background: #eef0e8;
+}
+
+.similar-name {
+  display: block;
+  margin-top: 10rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  color: #40543b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.similar-meta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #8b9783;
+}

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxForumPostMapper">
+    
+    <resultMap type="WxForumPost" id="WxForumPostResult">
+        <result property="infoId"    column="info_id"    />
+        <result property="infoContent"    column="infoContent"    />
+        <result property="infoImage"    column="infoImage"    />
+        <result property="infoFbr"    column="info_fbr"    />
+        <result property="infoPic"    column="info_pic"    />
+        <result property="infoStatus"    column="info_status"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxForumPostVo">
+        select info_id, infoContent, infoImage, info_fbr, info_pic, info_status, create_time from wx_forum_post
+    </sql>
+
+    <select id="selectWxForumPostList" parameterType="WxForumPost" resultMap="WxForumPostResult">
+        <include refid="selectWxForumPostVo"/>
+        <where>  
+            <if test="infoId != null "> and info_id = #{infoId}</if>
+            <if test="infoContent != null  and infoContent != ''"> and infoContent = #{infoContent}</if>
+            <if test="infoImage != null  and infoImage != ''"> and infoImage = #{infoImage}</if>
+            <if test="infoFbr != null  and infoFbr != ''"> and info_fbr = #{infoFbr}</if>
+            <if test="infoPic != null  and infoPic != ''"> and info_pic = #{infoPic}</if>
+            <if test="infoStatus != null  and infoStatus != ''"> and info_status = #{infoStatus}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxForumPostByInfoId" parameterType="Long" resultMap="WxForumPostResult">
+        <include refid="selectWxForumPostVo"/>
+        where info_id = #{infoId}
+    </select>
+        
+    <insert id="insertWxForumPost" parameterType="WxForumPost" useGeneratedKeys="true" keyProperty="infoId">
+        insert into wx_forum_post
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="infoContent != null">infoContent,</if>
+            <if test="infoImage != null">infoImage,</if>
+            <if test="infoFbr != null">info_fbr,</if>
+            <if test="infoPic != null">info_pic,</if>
+            <if test="infoStatus != null">info_status,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="infoContent != null">#{infoContent},</if>
+            <if test="infoImage != null">#{infoImage},</if>
+            <if test="infoFbr != null">#{infoFbr},</if>
+            <if test="infoPic != null">#{infoPic},</if>
+            <if test="infoStatus != null">#{infoStatus},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxForumPost" parameterType="WxForumPost">
+        update wx_forum_post
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="infoContent != null">infoContent = #{infoContent},</if>
+            <if test="infoImage != null">infoImage = #{infoImage},</if>
+            <if test="infoFbr != null">info_fbr = #{infoFbr},</if>
+            <if test="infoPic != null">info_pic = #{infoPic},</if>
+            <if test="infoStatus != null">info_status = #{infoStatus},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where info_id = #{infoId}
+    </update>
+
+    <delete id="deleteWxForumPostByInfoId" parameterType="Long">
+        delete from wx_forum_post where info_id = #{infoId}
+    </delete>
+
+    <delete id="deleteWxForumPostByInfoIds" parameterType="String">
+        delete from wx_forum_post where info_id in 
+        <foreach item="infoId" collection="array" open="(" separator="," close=")">
+            #{infoId}
+        </foreach>
+    </delete>
+</mapper>

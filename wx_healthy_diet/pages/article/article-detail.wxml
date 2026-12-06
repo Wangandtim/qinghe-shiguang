@@ -1,0 +1,34 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">文章详情</view>
+</cu-custom>
+
+<view class="article-detail" wx:if="{{article}}">
+  <text class="article-detail-kicker">{{kicker}}</text>
+  <text class="article-detail-title">{{article.title}}</text>
+  <text class="article-detail-meta" wx:if="{{isOnline && article.authors}}">{{article.authors}}</text>
+  <text class="article-detail-meta" wx:if="{{isOnline && article.journal}}">{{article.journal}} {{article.pubYear}}</text>
+  <text class="article-detail-meta" wx:if="{{!isOnline && article.sourceName}}">来源：{{article.sourceName}}</text>
+  <text class="article-detail-meta" wx:if="{{!isOnline && dateLabel}}">日期：{{dateLabel}}</text>
+  <text class="article-detail-meta" wx:if="{{article.doi}}">DOI {{article.doi}}</text>
+  <text class="article-detail-meta" wx:if="{{article.pmid}}">PMID {{article.pmid}}</text>
+
+  <view class="article-detail-body" wx:if="{{!isOnline || hasAbstract}}">
+    <text class="article-detail-text {{isOnline && canCollapse && !abstractExpanded ? 'article-detail-text--clamped' : ''}}">{{isOnline ? article.abstract : article.content}}</text>
+  </view>
+  <view class="article-detail-body" wx:if="{{isOnline && !hasAbstract}}">
+    <text class="article-detail-text article-detail-text--muted">暂无摘要，请点击下方按钮复制原文链接查看。</text>
+  </view>
+
+  <text class="article-detail-toggle" wx:if="{{isOnline && canCollapse}}" bindtap="toggleAbstract">{{abstractExpanded ? '收起摘要' : '展开摘要'}}</text>
+  <button class="health-button article-detail-copy" bindtap="copyLink" wx:if="{{article.url || article.sourceUrl}}">复制原文链接</button>
+  <text class="article-detail-disclaimer">{{disclaimer}}</text>
+</view>
+
+<view class="health-empty" wx:if="{{!loading && !article}}">
+  <text class="empty-icon cuIcon-rest"></text>
+  <text class="empty-title">{{error || '文章暂未加载'}}</text>
+  <text class="empty-description">可以返回上一页重新选择。</text>
+  <button class="health-button" bindtap="retry" loading="{{loading}}" disabled="{{loading}}" wx:if="{{!isOnline}}">重新加载</button>
+</view>
+<text class="health-footer" wx:if="{{loading}}">正在加载文章…</text>

@@ -1,0 +1,103 @@
+.news-detail {
+  padding: 30rpx;
+  background: #fff;
+  padding-bottom: 120rpx;
+}
+
+/* 标题区域样式 */
+.news-header {
+  margin-bottom: 30rpx;
+}
+
+.news-title {
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 20rpx;
+}
+
+.news-meta {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #999;
+  white-space: nowrap;
+}
+
+.news-time {
+  margin-right: 20rpx;
+}
+
+.news-source {
+  padding-left: 20rpx;
+  margin-right: 20rpx;
+  border-left: 2rpx solid #ddd;
+  flex-shrink: 0;
+}
+
+/* 图片样式 */
+.news-image {
+  width: 100%;
+  border-radius: 12rpx;
+  margin: 20rpx 0;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 内容区域样式 */
+.news-content {
+  font-size: 32rpx;
+  line-height: 1.8;
+  color: #333;
+  text-align: justify;
+  margin: 30rpx 0;
+  letter-spacing: 2rpx;
+}
+
+/* 添加文本缩进 */
+.text-indent {
+  text-indent: 2em;
+}
+
+/* 分享图标按钮样式 */
+.share-icon {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.share-icon::after {
+  border: none;
+}
+
+.share-icon .cuIcon-share {
+  font-size: 26rpx;
+  color: #999;
+  padding-left: 4rpx;
+}
+
+/* 移除之前的底部按钮相关样式 */
+.button-container-record,
+.button-record {
+  display: none;
+}
+
+/* 适配暗黑模式 */
+@media (prefers-color-scheme: dark) {
+  .news-detail {
+    background: #1a1a1a;
+  }
+  
+  .news-title {
+    color: #fff;
+  }
+  
+  .news-content {
+    color: #e0e0e0;
+  }
+}

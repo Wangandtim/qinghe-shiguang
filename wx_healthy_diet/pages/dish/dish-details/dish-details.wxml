@@ -1,0 +1,113 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">餐品详情</view>
+</cu-custom>
+
+<view class="container" wx:if="{{dish.dishId}}">
+  <image
+    class="food-pic"
+    src="{{dishImage}}"
+    mode="aspectFill"
+  ></image>
+
+  <view class="dish-title-row">
+    <text class="dish-title">{{dish.dishName}}</text>
+    <view class="dish-like {{liked ? 'active' : ''}}" bindtap="toggleLike">
+      <text class="dish-like-icon">{{liked ? '♥' : '♡'}}</text>
+      <text>{{liked ? '已喜欢' : '喜欢'}}</text>
+    </view>
+  </view>
+  <text class="dish-sub" wx:if="{{dish.dishEn}}">{{dish.dishEn}}</text>
+  <view class="dish-meta">
+    <text class="dish-meta-item">{{dish.mealType}}</text>
+    <text class="dish-meta-item">{{dish.cookingMethod}}</text>
+    <text class="dish-meta-item" wx:if="{{dish.dishTags}}">{{dish.dishTags}}</text>
+  </view>
+
+  <view class="service-title">
+    <image class="service-icon" src="/images/cf.png" mode="widthFix"></image>
+    <text class="service-text">营养信息（每 100 克）</text>
+  </view>
+
+  <view class="food-info">
+    <view class="gi-table">
+      <view class="gi-tr">
+        <view class="gi-th">营养成分</view>
+        <view class="gi-th">数值(/100克)</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">能量值</view>
+        <view class="gi-td">{{dish.dishNl}}千卡</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">蛋白质</view>
+        <view class="gi-td">{{dish.dishDbz}}克</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">脂肪值</view>
+        <view class="gi-td">{{dish.dishZf}}克</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">碳水值</view>
+        <view class="gi-td">{{dish.dishTs}}克</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">纤维量</view>
+        <view class="gi-td">{{dish.dishQw}}克</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="service-title">
+    <image class="service-icon" src="/images/zl.png" mode="widthFix"></image>
+    <text class="service-text">整份参考</text>
+  </view>
+  <view class="food-info">
+    <view class="dish-summary-row">
+      <text class="dish-summary-label">整份热量</text>
+      <text class="dish-summary-value">{{dish.dishTotalKcal}} 千卡</text>
+    </view>
+    <view class="dish-summary-row">
+      <text class="dish-summary-label">成品重量</text>
+      <text class="dish-summary-value">{{dish.dishWeight}} 克</text>
+    </view>
+  </view>
+
+  <view class="service-title" wx:if="{{dish.dishIngredients}}">
+    <image class="service-icon" src="/images/zl.png" mode="widthFix"></image>
+    <text class="service-text">示例配方</text>
+  </view>
+  <view class="food-info" wx:if="{{dish.dishIngredients}}">
+    <text class="info-item">{{dish.dishIngredients}}</text>
+  </view>
+
+  <view class="guess-section" wx:if="{{recommendBatch.length}}">
+    <view class="guess-head">
+      <text class="guess-title">猜你喜欢</text>
+      <text class="guess-more" bindtap="nextBatch" wx:if="{{batchCount > 1}}">换一批</text>
+    </view>
+    <scroll-view class="guess-scroll" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+      <view class="guess-track">
+        <navigator
+          wx:for="{{recommendBatch}}"
+          wx:key="dishId"
+          class="guess-card"
+          url="/pages/dish/dish-details/dish-details?id={{item.dishId}}"
+        >
+          <image class="guess-pic" src="{{item.picUrl}}" mode="aspectFill" lazy-load></image>
+          <text class="guess-name">{{item.dishName}}</text>
+          <text class="guess-meta">{{item.mealType}} · {{item.dishNl}}kcal/100g</text>
+        </navigator>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<view class="health-empty" wx:if="{{!loading && !dish.dishId}}">
+  <text class="empty-icon cuIcon-rest"></text>
+  <text class="empty-title">{{error || '餐品暂未加载'}}</text>
+  <text class="empty-description">{{dishId ? '请重试，或返回餐品列表重新选择。' : '请返回餐品列表重新选择。'}}</text>
+  <button class="health-button" bindtap="retry" loading="{{loading}}" disabled="{{loading}}" wx:if="{{dishId}}">重新加载</button>
+  <button class="health-button secondary" bindtap="backToList">返回菜品列表</button>
+</view>
+<text class="health-footer" wx:if="{{loading}}">正在加载餐品详情…</text>

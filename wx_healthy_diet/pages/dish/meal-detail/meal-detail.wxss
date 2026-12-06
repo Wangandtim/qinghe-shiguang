@@ -1,0 +1,254 @@
+.detail-summary {
+  margin-top: 24rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 22rpx;
+  box-shadow: 0 8rpx 24rpx rgba(41, 56, 32, 0.06);
+  box-sizing: border-box;
+}
+
+.detail-summary-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.detail-summary-title {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.detail-summary-kcal {
+  font-size: 21rpx;
+  color: #6f8064;
+}
+
+.detail-summary-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 10rpx;
+}
+
+.detail-summary-item {
+  width: 31.5%;
+  margin-top: 10rpx;
+  padding: 12rpx;
+  background: #f7f8f1;
+  border-radius: 14rpx;
+  box-sizing: border-box;
+}
+
+.detail-summary-label {
+  display: block;
+  font-size: 20rpx;
+  color: #8b9783;
+}
+
+.detail-summary-value {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  font-weight: 600;
+  color: #405d3b;
+}
+
+.detail-summary-deviation {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 20rpx;
+  color: #6f8064;
+}
+
+.detail-summary-item.warn .detail-summary-value,
+.detail-summary-item.warn .detail-summary-deviation {
+  color: #c07a2b;
+}
+
+.detail-summary-item.bad .detail-summary-value,
+.detail-summary-item.bad .detail-summary-deviation {
+  color: #b64b3c;
+}
+
+.detail-summary-warning {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: #c07a2b;
+}
+
+.detail-meal {
+  margin-top: 18rpx;
+  padding: 20rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(41, 56, 32, 0.06);
+  box-sizing: border-box;
+}
+
+.detail-meal-head {
+  display: flex;
+  align-items: center;
+}
+
+.detail-meal-title-wrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+}
+
+.detail-meal-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.detail-meal-time {
+  margin-left: 12rpx;
+  font-size: 20rpx;
+  color: #8b9783;
+}
+
+.detail-meal-target {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: #6f8064;
+}
+
+.detail-meal-swap {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  font-size: 20rpx;
+  color: #2d694c;
+}
+
+.detail-dish {
+  display: flex;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.detail-dish-pic {
+  width: 88rpx;
+  height: 88rpx;
+  flex-shrink: 0;
+  border-radius: 16rpx;
+  background: #eef0e8;
+}
+
+.detail-dish-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+}
+
+.detail-dish-line {
+  display: flex;
+  align-items: center;
+}
+
+.detail-dish-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 24rpx;
+  color: #40543b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.detail-dish-role {
+  flex-shrink: 0;
+  margin-left: 10rpx;
+  padding: 2rpx 8rpx;
+  background: #eef3e5;
+  border-radius: 8rpx;
+  font-size: 19rpx;
+  color: #5d745b;
+}
+
+.detail-dish-meta {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 20rpx;
+  color: #8b9783;
+}
+
+.detail-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-top: 14rpx;
+}
+
+.detail-metric {
+  width: 31.5%;
+  margin-top: 10rpx;
+  box-sizing: border-box;
+}
+
+.detail-metric-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.detail-metric-label {
+  font-size: 19rpx;
+  color: #8b9783;
+}
+
+.detail-metric-value {
+  font-size: 19rpx;
+  color: #405d3b;
+}
+
+.detail-bar {
+  height: 8rpx;
+  margin-top: 6rpx;
+  background: #eef1e6;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.detail-bar-fill {
+  height: 100%;
+  background: #2d694c;
+  border-radius: 8rpx;
+}
+
+.detail-meal-note {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 20rpx;
+  line-height: 1.5;
+  color: #9c5938;
+}
+
+.detail-refresh {
+  width: 100%;
+  margin-top: 24rpx;
+  background: #2d694c;
+  color: #fffef8;
+  font-size: 26rpx;
+  line-height: 88rpx;
+  border-radius: 18rpx;
+}
+
+.detail-disclaimer {
+  display: block;
+  margin-top: 20rpx;
+  font-size: 20rpx;
+  line-height: 1.6;
+  color: #a0a58e;
+  text-align: center;
+}
+
+.health-button.secondary {
+  margin-top: 18rpx;
+  background: #eef3e5;
+  color: #2d694c;
+}

@@ -1,0 +1,9 @@
+{
+  "DB_HOST": "127.0.0.1",
+  "DB_PORT": "3306",
+  "DB_NAME": "wx_jkys_local",
+  "DB_USERNAME": "root",
+  "DB_PASSWORD": "replace-with-your-local-password",
+  "WECHAT_APP_ID": "",
+  "WECHAT_APP_SECRET": ""
+}

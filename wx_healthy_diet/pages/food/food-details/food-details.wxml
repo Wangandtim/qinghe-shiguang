@@ -1,0 +1,88 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">食物详情</view>
+</cu-custom>
+
+<view class="container">
+  <image class="food-pic" src="{{foodPic ? domain + foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill"></image>
+
+  <view class="service-title">
+    <image class="service-icon" src="/images/cf.png" mode="widthFix"></image>
+    <text class="service-text">营养信息</text>
+  </view>
+
+  <view class="food-info">
+    <view class="gi-table">
+      <view class="gi-tr">
+        <view class="gi-th">营养成分</view>
+        <view class="gi-th">数值(/100克)</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">能量值</view>
+        <view class="gi-td">{{foodNl}}千卡</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">蛋白质</view>
+        <view class="gi-td">{{foodDbz}}克</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">脂肪值</view>
+        <view class="gi-td">{{foodZf}}克</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">碳水值</view>
+        <view class="gi-td">{{foodTs}}克</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">纤维量</view>
+        <view class="gi-td">{{foodQw}}克</view>
+      </view>
+    </view>
+
+    <view class="gi-table">
+      <view class="gi-tr">
+        <view class="gi-th">血糖生成指数</view>
+        <view class="gi-th">数值</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">GI数值</view>
+        <view class="gi-td">{{foodGi}}</view>
+      </view>
+      <view class="gi-tr">
+        <view class="gi-td">GL数值</view>
+        <view class="gi-td">{{foodGl}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="service-title">
+    <image class="service-icon" src="/images/zl.png" mode="widthFix"></image>
+    <text class="service-text">资料来源</text>
+  </view>
+  <view class="food-info">
+    <text class="info-item">{{foodZl}}</text>
+  </view>
+
+  <view class="similar-section" wx:if="{{similarFoods.length}}">
+    <view class="similar-head"><text class="similar-title">相似食物</text></view>
+    <scroll-view class="similar-scroll" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+      <view class="similar-track">
+        <navigator
+          wx:for="{{similarFoods}}"
+          wx:key="foodId"
+          class="similar-card"
+          url="/pages/food/food-details/food-details?id={{item.foodId}}"
+        >
+          <image class="similar-pic" src="{{item.picUrl}}" mode="aspectFill" lazy-load></image>
+          <text class="similar-name">{{item.foodName}}</text>
+          <text class="similar-meta">{{item.foodNl}}kcal/100g</text>
+        </navigator>
+      </view>
+    </scroll-view>
+  </view>
+</view>
+
+<view style="height: 55px;"></view>
+<view class="fixed-button">
+  <button class="cu-btn round lg light bg-blue shadow" bindtap="onSubmit">收藏</button>
+</view>

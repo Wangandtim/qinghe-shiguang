@@ -1,0 +1,94 @@
+.container {
+  padding: 20rpx;
+}
+
+.collection-tabs {
+  display: flex;
+  padding: 16rpx 20rpx 0;
+}
+
+.collection-tab {
+  padding: 12rpx 32rpx;
+  margin-right: 16rpx;
+  border-radius: 999rpx;
+  background: #f0f2e8;
+  font-size: 24rpx;
+  color: #5f7455;
+}
+
+.collection-tab.active {
+  background: #2d694c;
+  color: #fffef8;
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #ddd; 
+  border-radius: 10rpx; 
+  overflow: hidden; 
+  box-shadow: 0 4rpx 6rpx rgba(0, 0, 0, 0.1); 
+  background-color: #ffffff; 
+}
+
+.course-pic {
+  width: 230rpx;
+  height: 300rpx;
+  border-radius: 10rpx; /* Adjust as needed */
+  margin-right: 20rpx;
+}
+
+.course-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* 设置为纵向排列 */
+}
+
+.course {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 10rpx; /* 添加间距，可根据需要调整 */
+}
+
+
+.jl{
+  margin-top: 50rpx;
+}
+
+.list-status {
+  padding: 24rpx 0 40rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8b9783;
+}
+
+.list-status.retry {
+  color: #b46a35;
+}
+
+.list-loading {
+  display: block;
+  padding: 24rpx 0 40rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8b9783;
+}
+
+.list-empty {
+  padding: 80rpx 0 100rpx;
+  text-align: center;
+}
+
+.list-empty-title {
+  display: block;
+  font-size: 28rpx;
+  color: #40543b;
+}
+
+.list-empty-desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8b9783;
+}

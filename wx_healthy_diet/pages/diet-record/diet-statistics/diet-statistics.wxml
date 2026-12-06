@@ -1,0 +1,100 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">营养分析</view>
+</cu-custom>
+
+<!-- 添加日期筛选器 -->
+<view class="date-filter">
+  <view class="date-range">
+    <view class="date-item" bindtap="showDatePicker" data-type="start">
+      <text>开始日期 {{startDate}}</text>
+    </view>
+    <text class="date-separator">至</text>
+    <view class="date-item" bindtap="showDatePicker" data-type="end">
+      <text>结束日期 {{endDate}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 日期选择器弹窗 -->
+<view class="picker-modal" wx:if="{{showDatePicker}}">
+  <view class="picker-mask" bindtap="onDatePickerCancel"></view>
+  <view class="picker-content">
+    <picker mode="date" value="{{currentDateType === 'start' ? startDate : endDate}}"
+            bindcancel="onDatePickerCancel" 
+            bindchange="onDatePickerConfirm">
+      <view class="picker-header">
+        <text>选择{{currentDateType === 'start' ? '开始' : '结束'}}日期</text>
+      </view>
+    </picker>
+  </view>
+</view>
+
+<view class="container">
+  <block wx:for="{{groupedStats}}" wx:key="date">
+    <view class="stats-card">
+      <view class="date-header">
+        <text class="date">{{item.date}}</text>
+      </view>
+
+      <!-- 大环形图表 -->
+      <view class="main-chart">
+        <text class="chart-label">总能量</text>
+        <view class="chart-ring">
+          <view class="progress-ring {{item.stats.isCaloriesOver ? 'red' : 'blue'}}" 
+                style="background: conic-gradient({{item.stats.isCaloriesOver ? '#ff4d4f' : '#3498db'}} 0% {{item.stats.caloriesPercent}}%, #f5f5f5 {{item.stats.caloriesPercent}}% 100%);">
+            <view class="inner-circle">
+              <view class="value">{{item.stats.caloriesPercent}}%</view>
+              <view class="total-value">{{item.stats.calories}}/{{targetCalories}}千卡</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 三个小环形图表 -->
+      <view class="sub-charts">
+        <!-- 碳水化合物 -->
+        <view class="chart-item">
+          <text class="chart-label">碳水</text>
+          <view class="ring-container">
+            <view class="progress-ring {{item.stats.isCarbsOver ? 'red' : 'green'}}" 
+                  style="background: conic-gradient({{item.stats.isCarbsOver ? '#ff4d4f' : '#4fb56c'}} 0% {{item.stats.carbsPercent}}%, #f5f5f5 {{item.stats.carbsPercent}}% 100%);">
+              <view class="inner-circle">
+                <view class="value">{{item.stats.carbsPercent}}%</view>
+                <view class="label">{{item.stats.carbs}}/{{targetCarbs}}克</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 蛋白质 -->
+        <view class="chart-item">
+          <text class="chart-label">蛋白质</text>
+          <view class="ring-container">
+            <view class="progress-ring {{item.stats.isProteinOver ? 'red' : 'blue'}}" 
+                  style="background: conic-gradient({{item.stats.isProteinOver ? '#ff4d4f' : '#3498db'}} 0% {{item.stats.proteinPercent}}%, #f5f5f5 {{item.stats.proteinPercent}}% 100%);">
+              <view class="inner-circle">
+                <view class="value">{{item.stats.proteinPercent}}%</view>
+                <view class="label">{{item.stats.protein}}/{{targetProtein}}克</view>
+              </view>
+            </view>
+          </view>
+        </view>
+
+        <!-- 脂肪 -->
+        <view class="chart-item">
+          <text class="chart-label">脂肪</text>
+          <view class="ring-container">
+            <view class="progress-ring {{item.stats.isFatOver ? 'red' : 'orange'}}" 
+                  style="background: conic-gradient({{item.stats.isFatOver ? '#ff4d4f' : '#f39c12'}} 0% {{item.stats.fatPercent}}%, #f5f5f5 {{item.stats.fatPercent}}% 100%);">
+              <view class="inner-circle">
+                <view class="value">{{item.stats.fatPercent}}%</view>
+                <view class="label">{{item.stats.fat}}/{{targetFat}}克</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </block>
+</view> 

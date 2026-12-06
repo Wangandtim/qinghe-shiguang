@@ -1,0 +1,81 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">今日三餐</view>
+</cu-custom>
+
+<view class="health-page" wx:if="{{plan}}">
+  <text class="micro-label">TODAY'S MEAL PLAN</text>
+  <text class="page-title">今天的三餐搭配</text>
+  <text class="page-subtitle">{{plan.profileLine}} · 目标 {{plan.targets.kcal}}kcal</text>
+
+  <view class="detail-summary">
+    <view class="detail-summary-head">
+      <text class="detail-summary-title">每日合计 vs 目标</text>
+      <text class="detail-summary-kcal">{{plan.summaryKcalActual}}/{{plan.summaryKcalTarget}}kcal</text>
+    </view>
+    <view class="detail-summary-grid">
+      <view class="detail-summary-item {{item.status}}" wx:for="{{plan.summary}}" wx:key="key">
+        <text class="detail-summary-label">{{item.label}}</text>
+        <text class="detail-summary-value">{{item.actualText}}/{{item.targetText}}{{item.unit}}</text>
+        <text class="detail-summary-deviation">{{item.deviationText}}</text>
+      </view>
+    </view>
+    <text class="detail-summary-warning" wx:if="{{plan.summaryWarning}}">{{plan.summaryWarning}}</text>
+  </view>
+
+  <view class="detail-meal" wx:for="{{plan.meals}}" wx:key="mealType" wx:for-item="meal">
+    <view class="detail-meal-head">
+      <view class="detail-meal-title-wrap">
+        <text class="detail-meal-title">{{meal.label}}</text>
+        <text class="detail-meal-time">{{meal.time}}</text>
+      </view>
+      <text class="detail-meal-target">目标 {{meal.targetKcal}}kcal</text>
+      <text class="detail-meal-swap" data-meal-type="{{meal.mealType}}" catchtap="swapMeal">换一换</text>
+    </view>
+
+    <view
+      class="detail-dish"
+      wx:for="{{meal.dishes}}"
+      wx:key="dishId"
+      wx:for-item="dish"
+      data-dish-id="{{dish.dishId}}"
+      bindtap="openDish"
+    >
+      <image class="detail-dish-pic" src="{{dish.picUrl}}" mode="aspectFill" lazy-load></image>
+      <view class="detail-dish-copy">
+        <view class="detail-dish-line">
+          <text class="detail-dish-name">{{dish.name}}</text>
+          <text class="detail-dish-role" wx:if="{{dish.roleLabel}}">{{dish.roleLabel}}</text>
+        </view>
+        <text class="detail-dish-meta">{{dish.grams}}g · {{dish.kcal}}kcal</text>
+      </view>
+    </view>
+
+    <view class="detail-metrics">
+      <view class="detail-metric" wx:for="{{meal.metrics}}" wx:key="key" wx:for-item="metric">
+        <view class="detail-metric-head">
+          <text class="detail-metric-label">{{metric.label}}</text>
+          <text class="detail-metric-value">{{metric.actualText}}/{{metric.targetText}}{{metric.unit}}</text>
+        </view>
+        <view class="detail-bar">
+          <view class="detail-bar-fill" style="width:{{metric.percent}}%"></view>
+        </view>
+      </view>
+    </view>
+
+    <text class="detail-meal-note" wx:if="{{meal.note}}">{{meal.note}}</text>
+  </view>
+
+  <button class="detail-refresh" bindtap="refreshAll" loading="{{loading}}" disabled="{{loading}}">换一套</button>
+  <text class="detail-disclaimer">依据 Mifflin-St Jeor 公式与《中国居民膳食指南(2022)》估算，仅供参考，不构成医疗建议。</text>
+</view>
+
+<view class="health-empty" wx:if="{{!loading && !plan}}">
+  <text class="empty-icon cuIcon-rest"></text>
+  <text class="empty-title">{{errorTitle || '三餐暂未加载'}}</text>
+  <text class="empty-description">{{errorDesc}}</text>
+  <button class="health-button" bindtap="retry" loading="{{loading}}" disabled="{{loading}}" wx:if="{{canRetry}}">重试</button>
+  <button class="health-button secondary" bindtap="goProfile" wx:if="{{needProfile}}">去完善个人资料</button>
+  <button class="health-button secondary" bindtap="backToList">返回菜品列表</button>
+</view>
+<text class="health-footer" wx:if="{{loading}}">正在准备今日三餐…</text>

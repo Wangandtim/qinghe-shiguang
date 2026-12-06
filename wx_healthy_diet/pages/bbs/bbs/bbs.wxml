@@ -1,0 +1,6 @@
+<cu-custom bgColor="bg-white"><view slot="content">饮食社区</view></cu-custom>
+<view class="health-page"><text class="micro-label">LITTLE MOMENTS, SHARED</text><text class="page-title">分享你的餐桌日常</text><text class="page-subtitle">一顿好饭，一个小发现，都是值得分享的日常。</text><view class="section-heading"><text class="section-title">最新分享</text><text class="section-link">和大家一起，好好吃饭</text></view>
+<navigator wx:for="{{TzList}}" wx:key="infoId" class="post-card" url="/pages/bbs/post/post-details/post-details?id={{item.infoId}}"><view class="post-author"><image class="post-avatar" src="{{item.infoPic || '/images/sp.png'}}" mode="aspectFill"></image><view><text class="post-author-name">{{item.infoFbr || '饮食同学'}}</text><text class="post-date">{{item.createTime}}</text></view></view><text class="post-body">{{item.infoContent}}</text><image wx:if="{{item.infoImage}}" class="post-photo" src="{{domain + item.infoImage}}" mode="aspectFill" lazy-load></image><text class="post-read">查看分享与评论 →</text></navigator>
+<view class="health-empty" wx:if="{{!TzList.length}}"><text class="empty-icon cuIcon-comment"></text><text class="empty-title">餐桌故事，等你开启</text><text class="empty-description">分享今天吃到的好食物，或一个新的饮食发现。</text></view><view style="height:120rpx"></view><view class="fixed-button"><button class="health-button" bindtap="switchTojl">分享我的餐桌日常</button></view></view>
+
+<qinghe-tab-bar />

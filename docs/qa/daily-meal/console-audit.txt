@@ -1,0 +1,30 @@
+青禾食光 · DevTools Console / 问题面板清单
+时间：2026-11-04 22:3x（分包改造后）
+项目：.local/miniprogram-preview（AppID wxb9909a74b5f554ad，urlCheck=false）
+
+一、DevTools 状态栏
+- Errors: 0
+- Warnings: 124（历史累计，含重复 Repeat）
+- 问题面板：0
+
+二、本次新链路捕获（dish-list → recommend → index → package-analysis/diet-analysis）
+1. log  [wxapi/food/list] 122 条数据（推荐页正常）
+2. log  图表数据已更新 ["2026-11-03"]（分包分析页）
+3. warn wx.getSystemInfoSync is deprecated ...（ec-canvas.js:81，存量）
+4. warn 开发者强制使用旧canvas,建议关闭（ec-canvas.js:89，存量）
+5. warn 建议将微信基础库调整大于等于2.9.0版本...（ec-canvas.js:104，存量）
+6. log  图表初始化成功（分包分析页）
+- 结论：本次分包移动、app.json、diet-record 路由、新账号与测试代码新增 0 error / 0 warning。
+
+三、存量 warning 分类解释
+- HTTP 图片 warning（Repeat 20+）：本地后端为 http://127.0.0.1:8090，图片 URL 仍为 HTTP；上线 HTTPS 后消失，不属于本次改动。
+- canvas 2d 同层渲染建议：分包 diet-analysis 使用 ec-canvas 旧 canvas，force-use-old-canvas=true，存量。
+- ec-canvas.js:81 / 89 / 104 三条：ec-canvas 自身兼容代码，存量；未改动该组件源码。
+- 历史会话中的 ERR_CONNECTION_REFUSED：后端曾经停止时的旧记录，重新启动后端后不再产生。
+- 历史会话中的 module 'components/ec-canvas/...' is not defined：修复前 ignore ec-canvas 的旧记录；分包后主包已无该路径，不再产生。
+- worker reportRealtimeAction:fail not support：DevTools 基础库/worker 提示，存量。
+- [自动热重载] 已开启代码文件保存后自动热重载：DevTools 提示，非代码 warning。
+
+四、新增代码检查
+- meal-detail / dish-list / dish-details / 分包路由 / tests：无 console.log、无 gap、无子选择器、wx:for 均有 key、无空 src。
+- 图表相关 console.log 为 diet-analysis 原有日志（图表初始化成功 / 图表数据已更新），非新增。

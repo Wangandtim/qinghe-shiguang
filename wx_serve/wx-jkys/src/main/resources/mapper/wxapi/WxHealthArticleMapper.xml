@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.article.mapper.WxHealthArticleMapper">
+
+    <resultMap type="com.ruoyi.jkys.article.domain.WxHealthArticle" id="WxHealthArticleResult">
+        <id property="articleId" column="article_id"/>
+        <result property="title" column="title"/>
+        <result property="summary" column="summary"/>
+        <result property="content" column="content"/>
+        <result property="category" column="category"/>
+        <result property="tags" column="tags"/>
+        <result property="sourceName" column="source_name"/>
+        <result property="sourceUrl" column="source_url"/>
+        <result property="coverImage" column="cover_image"/>
+        <result property="sort" column="sort"/>
+        <result property="status" column="status"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateTime" column="update_time"/>
+    </resultMap>
+
+    <sql id="selectArticleVo">
+        select article_id, title, summary, category, tags, source_name, source_url,
+               cover_image, sort, status, create_time, update_time
+        from wx_health_article
+    </sql>
+
+    <sql id="selectArticleDetailVo">
+        select article_id, title, summary, content, category, tags, source_name, source_url,
+               cover_image, sort, status, create_time, update_time
+        from wx_health_article
+    </sql>
+
+    <select id="selectArticleList" parameterType="com.ruoyi.jkys.article.domain.WxHealthArticle" resultMap="WxHealthArticleResult">
+        <include refid="selectArticleVo"/>
+        where status = '0'
+        <if test="category != null and category != ''">
+            and category = #{category}
+        </if>
+        order by sort asc, article_id asc
+    </select>
+
+    <select id="selectArticleById" parameterType="java.lang.Long" resultMap="WxHealthArticleResult">
+        <include refid="selectArticleDetailVo"/>
+        where article_id = #{articleId} and status = '0'
+    </select>
+
+    <select id="selectBriefArticles" resultMap="WxHealthArticleResult">
+        <include refid="selectArticleVo"/>
+        where status = '0'
+        order by sort asc, article_id asc
+    </select>
+
+    <select id="selectArticleManageList" parameterType="com.ruoyi.jkys.article.domain.WxHealthArticle" resultMap="WxHealthArticleResult">
+        <include refid="selectArticleVo"/>
+        <where>
+            <if test="title != null and title != ''">
+                and title like concat('%', #{title}, '%')
+            </if>
+            <if test="category != null and category != ''">
+                and category = #{category}
+            </if>
+            <if test="status != null and status != ''">
+                and status = #{status}
+            </if>
+        </where>
+        order by sort asc, article_id asc
+    </select>
+
+    <select id="selectArticleManageById" parameterType="java.lang.Long" resultMap="WxHealthArticleResult">
+        <include refid="selectArticleDetailVo"/>
+        where article_id = #{articleId}
+    </select>
+
+    <insert id="insertArticle" parameterType="com.ruoyi.jkys.article.domain.WxHealthArticle" useGeneratedKeys="true" keyProperty="articleId">
+        insert into wx_health_article
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="title != null">title,</if>
+            <if test="summary != null">summary,</if>
+            <if test="content != null">content,</if>
+            <if test="category != null">category,</if>
+            <if test="tags != null">tags,</if>
+            <if test="sourceName != null">source_name,</if>
+            <if test="sourceUrl != null">source_url,</if>
+            <if test="coverImage != null">cover_image,</if>
+            <if test="sort != null">sort,</if>
+            <if test="status != null">status,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateTime != null">update_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="title != null">#{title},</if>
+            <if test="summary != null">#{summary},</if>
+            <if test="content != null">#{content},</if>
+            <if test="category != null">#{category},</if>
+            <if test="tags != null">#{tags},</if>
+            <if test="sourceName != null">#{sourceName},</if>
+            <if test="sourceUrl != null">#{sourceUrl},</if>
+            <if test="coverImage != null">#{coverImage},</if>
+            <if test="sort != null">#{sort},</if>
+            <if test="status != null">#{status},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateArticle" parameterType="com.ruoyi.jkys.article.domain.WxHealthArticle">
+        update wx_health_article
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="title != null">title = #{title},</if>
+            <if test="summary != null">summary = #{summary},</if>
+            <if test="content != null">content = #{content},</if>
+            <if test="category != null">category = #{category},</if>
+            <if test="tags != null">tags = #{tags},</if>
+            <if test="sourceName != null">source_name = #{sourceName},</if>
+            <if test="sourceUrl != null">source_url = #{sourceUrl},</if>
+            <if test="coverImage != null">cover_image = #{coverImage},</if>
+            <if test="sort != null">sort = #{sort},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where article_id = #{articleId}
+    </update>
+
+    <delete id="deleteArticleByIds" parameterType="String">
+        delete from wx_health_article where article_id in
+        <foreach item="articleId" collection="array" open="(" separator="," close=")">
+            #{articleId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,11 @@
+{
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@miniprogram-component-plus/tabs": "^1.0.0"
+  },
+  "name": "qinghe-shiguang-miniapp",
+  "description": "青禾食光 · 自然健康饮食与日常记录",
+  "private": true
+}

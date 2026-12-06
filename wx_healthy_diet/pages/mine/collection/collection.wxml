@@ -1,0 +1,48 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">我的收藏</view>
+</cu-custom>
+
+<view class="collection-tabs">
+  <view class="collection-tab {{activeTab === 'food' ? 'active' : ''}}" data-tab="food" bindtap="switchTab">食材</view>
+  <view class="collection-tab {{activeTab === 'dish' ? 'active' : ''}}" data-tab="dish" bindtap="switchTab">菜品</view>
+</view>
+
+<view class="container">
+  <block wx:if="{{activeTab === 'food'}}">
+    <block wx:for="{{foodList}}" wx:key="foodId">
+      <navigator class="course-item" url="/pages/food/food-details/food-details?id={{item.foodId}}">
+        <image class="course-pic" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill"></image>
+        <view class="course-info">
+          <text class="course">食物名称:{{item.foodName}}</text>
+          <text class="course">食物能量:{{item.foodNl}}千卡/每100克</text>
+          <button class=" jl cu-btn round bg-red shadow sm" catchtap="deletePost" data-coll-id="{{item.collId}}">删除</button>
+        </view>
+      </navigator>
+    </block>
+  </block>
+
+  <block wx:if="{{activeTab === 'dish'}}">
+    <block wx:for="{{dishList}}" wx:key="dishId">
+      <navigator class="course-item" url="/pages/dish/dish-details/dish-details?id={{item.dishId}}">
+        <image class="course-pic" src="{{item.dishPic ? domain + item.dishPic : '/static/brand/qinghe.png'}}" mode="aspectFill"></image>
+        <view class="course-info">
+          <text class="course">菜品名称:{{item.dishName}}</text>
+          <text class="course">每100克:{{item.dishNl}}千卡 · {{item.mealType}}</text>
+          <button class=" jl cu-btn round bg-orange shadow sm" catchtap="deleteDish" data-dish-id="{{item.dishId}}">取消喜欢</button>
+        </view>
+      </navigator>
+    </block>
+  </block>
+
+  <view class="list-status" wx:if="{{loadingMore}}">加载中…</view>
+  <view class="list-status retry" wx:elif="{{error}}" bindtap="retryLoad">{{error}}</view>
+  <view class="list-status" wx:elif="{{!finished && (activeTab === 'food' ? foodList.length : dishList.length)}}">上拉加载更多</view>
+  <view class="list-status" wx:elif="{{finished && (activeTab === 'food' ? foodList.length : dishList.length)}}">没有更多了</view>
+
+  <view class="list-empty" wx:if="{{!loading && !error && (activeTab === 'food' ? !foodList.length : !dishList.length)}}">
+    <text class="list-empty-title">{{activeTab === 'food' ? '还没有收藏的食材' : '还没有喜欢的菜品'}}</text>
+    <text class="list-empty-desc">{{activeTab === 'food' ? '去发现页看看喜欢的食材吧。' : '去菜品详情点个喜欢吧。'}}</text>
+  </view>
+</view>
+<text class="list-loading" wx:if="{{loading}}">正在加载…</text>

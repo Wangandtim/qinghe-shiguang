@@ -1,0 +1,112 @@
+/* pages/quiz/quiz.wxss */
+.container {
+  padding: 20px;
+}
+
+.question {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: #333;
+  /* 字体颜色 */
+  font-weight: bold;
+  /* 字体粗细 */
+  margin-left: 10rpx;
+}
+
+.options .option {
+  display: flex;
+  /* 或者flex，根据布局需求 */
+  height: 50px;
+  /* 高度 */
+  width: 100%;
+  /* 宽度，或者可以设置为固定值 */
+  margin: 10px auto;
+  /* 上下外边距，自动水平居中 */
+  background-color: #39b54a;
+  /* 背景色 */
+  border-radius: 10px;
+  /* 曲率，创建圆角效果 */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  /* 阴影效果 */
+  text-align: left;
+  /* 文本居中 */
+  padding-left: 20px;
+  line-height: 50px;
+  /* 使文字垂直居中，与高度相同 */
+  color: rgb(0, 0, 0);
+  /* 文字颜色 */
+  font-size: 20px;
+  /* 字体大小 */
+  transition: background-color 0.3s, box-shadow 0.3s;
+  /* 过渡动画效果 */
+
+}
+
+.options .option[data-selected="true"] {
+  background-color: #0081ff;
+  /* 选中项的背景色 */
+  color: #ffffff;
+  /* 选中项的文字颜色 */
+  box-shadow: 0 4px 12px #accff0;
+  /* 选中项的阴影效果 */
+}
+
+.explanation {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
+  color: rgb(0, 0, 0);
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.button-container {
+  display: flex;
+  flex-direction: column;
+  /* 子元素垂直排列 */
+  align-items: center;
+  /* 子元素水平居中 */
+  justify-content: center;
+  /* 子元素垂直居中，如果需要 */
+  width: 100%;
+  /* 根据需要调整宽度 */
+  margin-top: 20px;
+  /* 根据需要添加上边距 */
+}
+
+/* 通用样式 */
+.nav-button {
+  position: fixed;
+  width: 80rpx;
+  /* 控制按钮宽度 */
+  height: 80rpx;
+  /* 控制按钮高度 */
+  z-index: 1000;
+}
+
+/* 左侧按钮样式 */
+.left-button {
+  left: 10rpx;
+  /* 距离屏幕左侧的距离 */
+  top: 80%;
+  /* 垂直居中 */
+  transform: translateY(-50%);
+}
+
+/* 右侧按钮样式 */
+.right-button {
+  right: 10rpx;
+  /* 距离屏幕右侧的距离 */
+  top: 80%;
+  /* 垂直居中 */
+  transform: translateY(-50%);
+}
+
+
+.fixed-button {
+  width: 100%;
+  position: fixed;
+  bottom: 20px; /* 距离底部的高度，根据需要调整 */
+  text-align: center;
+}

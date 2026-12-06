@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxDishMapper">
+
+    <resultMap type="WxDish" id="WxDishResult">
+        <result property="dishId"    column="dish_id"    />
+        <result property="dishName"    column="dish_name"    />
+        <result property="dishEn"    column="dish_en"    />
+        <result property="mealType"    column="meal_type"    />
+        <result property="cookingMethod"    column="cooking_method"    />
+        <result property="dishPic"    column="dish_pic"    />
+        <result property="dishNl"    column="dish_nl"    />
+        <result property="dishDbz"    column="dish_dbz"    />
+        <result property="dishZf"    column="dish_zf"    />
+        <result property="dishTs"    column="dish_ts"    />
+        <result property="dishQw"    column="dish_qw"    />
+        <result property="dishTags"    column="dish_tags"    />
+        <result property="dishIngredients"    column="dish_ingredients"    />
+        <result property="dishTotalKcal"    column="dish_total_kcal"    />
+        <result property="dishWeight"    column="dish_weight"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxDishVo">
+        select dish_id, dish_name, dish_en, meal_type, cooking_method, dish_pic, dish_nl, dish_dbz, dish_zf, dish_ts, dish_qw, dish_tags, dish_ingredients, dish_total_kcal, dish_weight, create_time from wx_dish
+    </sql>
+
+    <select id="selectWxDishList" parameterType="WxDish" resultMap="WxDishResult">
+        <include refid="selectWxDishVo"/>
+        <where>
+            <if test="dishId != null "> and dish_id = #{dishId}</if>
+            <if test="dishName != null  and dishName != ''"> and dish_name like concat('%', #{dishName}, '%')</if>
+            <if test="name != null  and name != ''"> and dish_name like concat('%', #{name}, '%')</if>
+            <if test="dishEn != null  and dishEn != ''"> and dish_en = #{dishEn}</if>
+            <if test="mealType != null  and mealType != ''"> and meal_type = #{mealType}</if>
+            <if test="cookingMethod != null  and cookingMethod != ''"> and cooking_method = #{cookingMethod}</if>
+            <if test="cooking != null  and cooking != ''"> and cooking_method = #{cooking}</if>
+            <if test="dishNl != null "> and dish_nl = #{dishNl}</if>
+            <if test="dishTags != null  and dishTags != ''"> and dish_tags like concat('%', #{dishTags}, '%')</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+        ORDER BY dish_id ASC
+    </select>
+
+    <select id="selectWxDishByDishId" parameterType="Long" resultMap="WxDishResult">
+        <include refid="selectWxDishVo"/>
+        where dish_id = #{dishId}
+    </select>
+
+    <insert id="insertWxDish" parameterType="WxDish" useGeneratedKeys="true" keyProperty="dishId">
+        insert into wx_dish
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="dishName != null and dishName != ''">dish_name,</if>
+            <if test="dishEn != null">dish_en,</if>
+            <if test="mealType != null">meal_type,</if>
+            <if test="cookingMethod != null">cooking_method,</if>
+            <if test="dishPic != null">dish_pic,</if>
+            <if test="dishNl != null">dish_nl,</if>
+            <if test="dishDbz != null">dish_dbz,</if>
+            <if test="dishZf != null">dish_zf,</if>
+            <if test="dishTs != null">dish_ts,</if>
+            <if test="dishQw != null">dish_qw,</if>
+            <if test="dishTags != null">dish_tags,</if>
+            <if test="dishIngredients != null">dish_ingredients,</if>
+            <if test="dishTotalKcal != null">dish_total_kcal,</if>
+            <if test="dishWeight != null">dish_weight,</if>
+            <if test="createTime != null">create_time,</if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="dishName != null and dishName != ''">#{dishName},</if>
+            <if test="dishEn != null">#{dishEn},</if>
+            <if test="mealType != null">#{mealType},</if>
+            <if test="cookingMethod != null">#{cookingMethod},</if>
+            <if test="dishPic != null">#{dishPic},</if>
+            <if test="dishNl != null">#{dishNl},</if>
+            <if test="dishDbz != null">#{dishDbz},</if>
+            <if test="dishZf != null">#{dishZf},</if>
+            <if test="dishTs != null">#{dishTs},</if>
+            <if test="dishQw != null">#{dishQw},</if>
+            <if test="dishTags != null">#{dishTags},</if>
+            <if test="dishIngredients != null">#{dishIngredients},</if>
+            <if test="dishTotalKcal != null">#{dishTotalKcal},</if>
+            <if test="dishWeight != null">#{dishWeight},</if>
+            <if test="createTime != null">#{createTime},</if>
+        </trim>
+    </insert>
+
+    <update id="updateWxDish" parameterType="WxDish">
+        update wx_dish
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="dishName != null and dishName != ''">dish_name = #{dishName},</if>
+            <if test="dishEn != null">dish_en = #{dishEn},</if>
+            <if test="mealType != null">meal_type = #{mealType},</if>
+            <if test="cookingMethod != null">cooking_method = #{cookingMethod},</if>
+            <if test="dishPic != null">dish_pic = #{dishPic},</if>
+            <if test="dishNl != null">dish_nl = #{dishNl},</if>
+            <if test="dishDbz != null">dish_dbz = #{dishDbz},</if>
+            <if test="dishZf != null">dish_zf = #{dishZf},</if>
+            <if test="dishTs != null">dish_ts = #{dishTs},</if>
+            <if test="dishQw != null">dish_qw = #{dishQw},</if>
+            <if test="dishTags != null">dish_tags = #{dishTags},</if>
+            <if test="dishIngredients != null">dish_ingredients = #{dishIngredients},</if>
+            <if test="dishTotalKcal != null">dish_total_kcal = #{dishTotalKcal},</if>
+            <if test="dishWeight != null">dish_weight = #{dishWeight},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where dish_id = #{dishId}
+    </update>
+
+    <delete id="deleteWxDishByDishId" parameterType="Long">
+        delete from wx_dish where dish_id = #{dishId}
+    </delete>
+
+    <delete id="deleteWxDishByDishIds" parameterType="String">
+        delete from wx_dish where dish_id in
+        <foreach item="dishId" collection="array" open="(" separator="," close=")">
+            #{dishId}
+        </foreach>
+    </delete>
+</mapper>

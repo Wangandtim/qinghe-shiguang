@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxBannerMapper">
+    
+    <resultMap type="WxBanner" id="WxBannerResult">
+        <result property="bannerId"    column="banner_id"    />
+        <result property="bannerTitle"    column="banner_title"    />
+        <result property="bannerImage"    column="banner_image"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxBannerVo">
+        select banner_id, banner_title, banner_image, create_time from wx_banner
+    </sql>
+
+    <select id="selectWxBannerList" parameterType="WxBanner" resultMap="WxBannerResult">
+        <include refid="selectWxBannerVo"/>
+        <where>  
+            <if test="bannerId != null "> and banner_id = #{bannerId}</if>
+            <if test="bannerTitle != null  and bannerTitle != ''"> and banner_title = #{bannerTitle}</if>
+            <if test="bannerImage != null  and bannerImage != ''"> and banner_image = #{bannerImage}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxBannerByBannerId" parameterType="Long" resultMap="WxBannerResult">
+        <include refid="selectWxBannerVo"/>
+        where banner_id = #{bannerId}
+    </select>
+        
+    <insert id="insertWxBanner" parameterType="WxBanner" useGeneratedKeys="true" keyProperty="bannerId">
+        insert into wx_banner
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="bannerTitle != null">banner_title,</if>
+            <if test="bannerImage != null">banner_image,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="bannerTitle != null">#{bannerTitle},</if>
+            <if test="bannerImage != null">#{bannerImage},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxBanner" parameterType="WxBanner">
+        update wx_banner
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="bannerTitle != null">banner_title = #{bannerTitle},</if>
+            <if test="bannerImage != null">banner_image = #{bannerImage},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where banner_id = #{bannerId}
+    </update>
+
+    <delete id="deleteWxBannerByBannerId" parameterType="Long">
+        delete from wx_banner where banner_id = #{bannerId}
+    </delete>
+
+    <delete id="deleteWxBannerByBannerIds" parameterType="String">
+        delete from wx_banner where banner_id in 
+        <foreach item="bannerId" collection="array" open="(" separator="," close=")">
+            #{bannerId}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxRecordMapper">
+    
+    <resultMap type="WxRecord" id="WxRecordResult">
+        <result property="recordId"    column="record_id"    />
+        <result property="foodId"    column="food_id"    />
+        <result property="foodPic"    column="food_pic"    />
+        <result property="foodName"    column="food_name"    />
+        <result property="foodNl"    column="food_nl"    />
+        <result property="foodZl"    column="food_zl"    />
+        <result property="foodDbz"    column="food_dbz"    />
+        <result property="foodZf"    column="food_zf"    />
+        <result property="foodTs"    column="food_ts"    />
+        <result property="foodQw"    column="food_qw"    />
+        <result property="foodGi"    column="food_gi"    />
+        <result property="foodGl"    column="food_gl"    />
+        <result property="foodType"    column="food_type"    />
+        <result property="foodSpType"    column="food_sp_type"    />
+        <result property="foodTjType"    column="food_tj_type"    />
+        <result property="pr"    column="pr"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxRecordVo">
+        select record_id, food_id, food_pic, food_name, food_nl, food_zl, food_dbz, food_zf, 
+        food_ts, food_qw, food_gi, food_gl, food_type, food_sp_type, food_tj_type, pr, create_time 
+        from wx_record
+    </sql>
+
+    <select id="selectWxRecordList" parameterType="WxRecord" resultMap="WxRecordResult">
+        <include refid="selectWxRecordVo"/>
+        <where>  
+            <if test="recordId != null "> and record_id = #{recordId}</if>
+            <if test="foodId != null "> and food_id = #{foodId}</if>
+            <if test="foodPic != null  and foodPic != ''"> and food_pic = #{foodPic}</if>
+            <if test="foodName != null  and foodName != ''"> and food_name like concat('%', #{foodName}, '%')</if>
+            <if test="foodNl != null  and foodNl != ''"> and food_nl = #{foodNl}</if>
+            <if test="foodZl != null  and foodZl != ''"> and food_zl = #{foodZl}</if>
+            <if test="foodDbz != null "> and food_dbz = #{foodDbz}</if>
+            <if test="foodZf != null "> and food_zf = #{foodZf}</if>
+            <if test="foodTs != null "> and food_ts = #{foodTs}</if>
+            <if test="foodQw != null "> and food_qw = #{foodQw}</if>
+            <if test="foodGi != null "> and food_gi = #{foodGi}</if>
+            <if test="foodGl != null "> and food_gl = #{foodGl}</if>
+            <if test="foodType != null  and foodType != ''"> and food_type = #{foodType}</if>
+            <if test="foodSpType != null  and foodSpType != ''"> and food_sp_type = #{foodSpType}</if>
+            <if test="foodTjType != null  and foodTjType != ''"> and food_tj_type = #{foodTjType}</if>
+            <if test="pr != null  and pr != ''"> and pr = #{pr}</if>
+        </where>
+        order by create_time desc, record_id desc
+    </select>
+    
+    <select id="selectWxRecordByRecordId" parameterType="Long" resultMap="WxRecordResult">
+        <include refid="selectWxRecordVo"/>
+        where record_id = #{recordId}
+    </select>
+        
+    <insert id="insertWxRecord" parameterType="WxRecord" useGeneratedKeys="true" keyProperty="recordId">
+        insert into wx_record
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="foodId != null">food_id,</if>
+            <if test="foodPic != null">food_pic,</if>
+            <if test="foodName != null">food_name,</if>
+            <if test="foodNl != null">food_nl,</if>
+            <if test="foodZl != null">food_zl,</if>
+            <if test="foodDbz != null">food_dbz,</if>
+            <if test="foodZf != null">food_zf,</if>
+            <if test="foodTs != null">food_ts,</if>
+            <if test="foodQw != null">food_qw,</if>
+            <if test="foodGi != null">food_gi,</if>
+            <if test="foodGl != null">food_gl,</if>
+            <if test="foodType != null">food_type,</if>
+            <if test="foodSpType != null">food_sp_type,</if>
+            <if test="foodTjType != null">food_tj_type,</if>
+            <if test="pr != null">pr,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="foodId != null">#{foodId},</if>
+            <if test="foodPic != null">#{foodPic},</if>
+            <if test="foodName != null">#{foodName},</if>
+            <if test="foodNl != null">#{foodNl},</if>
+            <if test="foodZl != null">#{foodZl},</if>
+            <if test="foodDbz != null">#{foodDbz},</if>
+            <if test="foodZf != null">#{foodZf},</if>
+            <if test="foodTs != null">#{foodTs},</if>
+            <if test="foodQw != null">#{foodQw},</if>
+            <if test="foodGi != null">#{foodGi},</if>
+            <if test="foodGl != null">#{foodGl},</if>
+            <if test="foodType != null">#{foodType},</if>
+            <if test="foodSpType != null">#{foodSpType},</if>
+            <if test="foodTjType != null">#{foodTjType},</if>
+            <if test="pr != null">#{pr},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxRecord" parameterType="WxRecord">
+        update wx_record
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="foodId != null">food_id = #{foodId},</if>
+            <if test="foodPic != null">food_pic = #{foodPic},</if>
+            <if test="foodName != null">food_name = #{foodName},</if>
+            <if test="foodNl != null">food_nl = #{foodNl},</if>
+            <if test="foodZl != null">food_zl = #{foodZl},</if>
+            <if test="foodDbz != null">food_dbz = #{foodDbz},</if>
+            <if test="foodZf != null">food_zf = #{foodZf},</if>
+            <if test="foodTs != null">food_ts = #{foodTs},</if>
+            <if test="foodQw != null">food_qw = #{foodQw},</if>
+            <if test="foodGi != null">food_gi = #{foodGi},</if>
+            <if test="foodGl != null">food_gl = #{foodGl},</if>
+            <if test="foodType != null">food_type = #{foodType},</if>
+            <if test="foodSpType != null">food_sp_type = #{foodSpType},</if>
+            <if test="foodTjType != null">food_tj_type = #{foodTjType},</if>
+            <if test="pr != null">pr = #{pr},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteWxRecordByRecordId" parameterType="Long">
+        delete from wx_record where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteWxRecordByRecordIds" parameterType="String">
+        delete from wx_record where record_id in 
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+</mapper>

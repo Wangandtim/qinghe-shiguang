@@ -1,0 +1,29 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">答题</view>
+</cu-custom>
+
+
+<view class="container">
+  <view class="question">题目{{currentQuestionIndex + 1}}: {{question.answerTg}}</view>
+  <view class="options">
+    <view class="option" bindtap="selectOption" data-option="A" data-selected="{{selectedOption == 'A'}}">A. {{question.answerA}}</view>
+    <view class="option" bindtap="selectOption" data-option="B" data-selected="{{selectedOption == 'B'}}">B. {{question.answerB}}</view>
+    <view class="option" bindtap="selectOption" data-option="C" data-selected="{{selectedOption == 'C'}}">C. {{question.answerC}}</view>
+    <view class="option" bindtap="selectOption" data-option="D" data-selected="{{selectedOption == 'D'}}">D. {{question.answerD}}</view>
+  </view>
+  <view wx:if="{{showExplanation}}" class="explanation">
+    解析：{{answerExplanation}}
+  </view>
+
+  <!-- 左侧按钮（上一个） -->
+  <image src="/images/icon/prev.png" class="nav-button left-button" bindtap="prevQuestion" />
+  <!-- 右侧按钮（下一个） -->
+  <image src="/images/icon/next.png" class="nav-button right-button" bindtap="nextQuestion" />
+
+</view>
+
+
+<view class="fixed-button">
+    <button class="cu-btn round lg light bg-blue shadow" bindtap="submitAnswer">提交</button>
+  </view>

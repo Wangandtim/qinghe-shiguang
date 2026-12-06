@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxTjMapper">
+    
+    <resultMap type="WxTj" id="WxTjResult">
+        <result property="foodId"    column="food_id"    />
+        <result property="foodPic"    column="food_pic"    />
+        <result property="foodName"    column="food_name"    />
+        <result property="foodNl"    column="food_nl"    />
+        <result property="foodYl"    column="food_yl"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxTjVo">
+        select food_id, food_pic, food_name, food_nl, food_yl, create_time from wx_tj
+    </sql>
+
+    <select id="selectWxTjList" parameterType="WxTj" resultMap="WxTjResult">
+        <include refid="selectWxTjVo"/>
+        <where>  
+            <if test="foodId != null "> and food_id = #{foodId}</if>
+            <if test="foodPic != null  and foodPic != ''"> and food_pic = #{foodPic}</if>
+            <if test="foodName != null  and foodName != ''"> and food_name like concat('%', #{foodName}, '%')</if>
+            <if test="foodNl != null "> and food_nl = #{foodNl}</if>
+            <if test="foodYl != null  and foodYl != ''"> and food_yl = #{foodYl}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxTjByFoodId" parameterType="Long" resultMap="WxTjResult">
+        <include refid="selectWxTjVo"/>
+        where food_id = #{foodId}
+    </select>
+        
+    <insert id="insertWxTj" parameterType="WxTj" useGeneratedKeys="true" keyProperty="foodId">
+        insert into wx_tj
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="foodPic != null">food_pic,</if>
+            <if test="foodName != null">food_name,</if>
+            <if test="foodNl != null">food_nl,</if>
+            <if test="foodYl != null">food_yl,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="foodPic != null">#{foodPic},</if>
+            <if test="foodName != null">#{foodName},</if>
+            <if test="foodNl != null">#{foodNl},</if>
+            <if test="foodYl != null">#{foodYl},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxTj" parameterType="WxTj">
+        update wx_tj
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="foodPic != null">food_pic = #{foodPic},</if>
+            <if test="foodName != null">food_name = #{foodName},</if>
+            <if test="foodNl != null">food_nl = #{foodNl},</if>
+            <if test="foodYl != null">food_yl = #{foodYl},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where food_id = #{foodId}
+    </update>
+
+    <delete id="deleteWxTjByFoodId" parameterType="Long">
+        delete from wx_tj where food_id = #{foodId}
+    </delete>
+
+    <delete id="deleteWxTjByFoodIds" parameterType="String">
+        delete from wx_tj where food_id in 
+        <foreach item="foodId" collection="array" open="(" separator="," close=")">
+            #{foodId}
+        </foreach>
+    </delete>
+</mapper>

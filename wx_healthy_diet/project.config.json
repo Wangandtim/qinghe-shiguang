@@ -1,0 +1,52 @@
+{
+    "description": "项目配置文件",
+    "setting": {
+        "urlCheck": true,
+        "es6": true,
+        "postcss": true,
+        "minified": true,
+        "newFeature": true,
+        "autoAudits": false,
+        "babelSetting": {
+            "ignore": [],
+            "disablePlugins": [],
+            "outputPath": ""
+        },
+        "condition": true,
+        "coverView": false,
+        "enhance": false,
+        "showShadowRootInWxmlPanel": false,
+        "packNpmRelationList": [],
+        "ignoreUploadUnusedFiles": false,
+        "ignoreDevUnusedFiles": false,
+        "minifyWXML": true
+    },
+    "compileType": "miniprogram",
+    "simulatorType": "wechat",
+    "simulatorPluginLibVersion": {
+        "wxext14566970e7e9f62": "2.27.3-6",
+        "wxextd2e17127608c3": "2.27.3"
+    },
+    "condition": {},
+    "editorSetting": {
+        "tabIndent": "auto",
+        "tabSize": 4
+    },
+    "packOptions": {
+        "ignore": [
+            {
+                "type": "folder",
+                "value": "test"
+            }
+        ],
+        "include": [
+            {
+                "type": "folder",
+                "value": "custom-tab-bar"
+            }
+        ]
+    },
+    "appid": "touristappid",
+    "projectname": "青禾食光",
+    "projectArchitecture": "multiPlatform"
+}

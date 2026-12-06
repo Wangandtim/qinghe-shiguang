@@ -1,0 +1,20 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">BMI测试</view>
+</cu-custom>
+<view class="cu-form-group margin-top">
+  <view class="title">身高</view>
+  <input value="{{userSg}}" placeholder="请输入您的身高单位厘米" bindinput="bindinfoTelInput"></input>
+</view>
+<view class="cu-form-group margin-top">
+  <view class="title">体重</view>
+  <input value="{{userTz}}" placeholder="请输入您的体重,单位千克" bindinput="bindinfoFixedLineTelInput"></input>
+</view>
+
+<view wx:if="{{showExplanation}}" class="explanation">
+    测试结果：{{answerExplanation}}
+  </view>
+
+<view class="fixed-button">
+  <button class="cu-btn round lg light bg-blue shadow" bindtap="onAppointment">测试</button>
+</view>

@@ -1,0 +1,89 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/news/news",
+    "pages/article/article-search",
+    "pages/article/article-detail",
+    "pages/search/food-search/food-search",
+    "pages/food/food-list/food-list",
+    "pages/food/food-details/food-details",
+    "pages/dish/dish-list/dish-list",
+    "pages/dish/dish-details/dish-details",
+    "pages/dish/meal-detail/meal-detail",
+    "pages/diet-record/diet-record/diet-record",
+    "pages/diet-record/diet-record-add/diet-record-add",
+    "pages/diet-record/diet-statistics/diet-statistics",
+    "pages/recommend/recommend",
+    "pages/search/recommend-search/recommend-search",
+    "pages/bbs/bbs/bbs",
+    "pages/bbs/post/post/post",
+    "pages/bbs/post/post-details/post-details",
+    "pages/bbs/post/my-post/my-post",
+    "pages/mine/mine/mine",
+    "pages/mine/personal-information/personal-information",
+    "pages/mine/collection/collection",
+    "pages/mine/contact-us/contact-us",
+    "pages/mine/answer/answer",
+    "pages/mine/bmi-test/bmi-test",
+    "pages/mine/diet-plan/diet-plan"
+  ],
+  "subPackages": [
+    {
+      "root": "package-analysis",
+      "pages": ["pages/diet-analysis/diet-analysis"]
+    }
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "青禾食光",
+    "navigationStyle": "custom",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f6f7f0"
+  },
+  "usingComponents": {
+    "cu-custom": "/colorui/components/cu-custom",
+    "qinghe-tab-bar": "/custom-tab-bar/index"
+  },
+  "tabBar": {
+    "selectedColor": "#2d694c",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/navigation/house-off.png",
+        "selectedIconPath": "static/navigation/house-on.png"
+      },
+      {
+        "pagePath": "pages/diet-record/diet-record/diet-record",
+        "text": "饮食日记",
+        "iconPath": "static/navigation/notebook-pen-off.png",
+        "selectedIconPath": "static/navigation/notebook-pen-on.png"
+      },
+      {
+        "pagePath": "pages/recommend/recommend",
+        "text": "发现",
+        "iconPath": "static/navigation/sprout-off.png",
+        "selectedIconPath": "static/navigation/sprout-on.png"
+      },
+      {
+        "pagePath": "pages/bbs/bbs/bbs",
+        "text": "食友圈",
+        "iconPath": "static/navigation/messages-square-off.png",
+        "selectedIconPath": "static/navigation/messages-square-on.png"
+      },
+      {
+        "pagePath": "pages/mine/mine/mine",
+        "text": "我的",
+        "iconPath": "static/navigation/user-round-off.png",
+        "selectedIconPath": "static/navigation/user-round-on.png"
+      }
+    ],
+    "color": "#9aab92",
+    "backgroundColor": "#fffef9",
+    "borderStyle": "white",
+    "custom": false
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

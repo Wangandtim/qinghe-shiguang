@@ -1,0 +1,38 @@
+<!--pages/sc/sc.wxml-->
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">搜索食物</view>
+</cu-custom>
+
+<view class="cu-bar bg-white search">
+  <view class="search-form round">
+    <text class="cuIcon-search"></text>
+    <input type="text" placeholder="请输入需要搜索的食物名称" bindinput="getSearchBoxValue" value="{{searchValue}}" confirm-type="search"></input>
+  </view>
+  <view class="action">
+    <button class="cu-btn light bg-green shadow-blur round" bindtap="onSearch" style="width:120rpx;">搜索</button>
+  </view>
+</view>
+
+<view class="container">
+  <block wx:for="{{swList}}" wx:key="foodId">
+    <navigator class="course-item" url="/pages/food/food-details/food-details?id={{item.foodId}}">
+      <image class="course-pic" src="{{item.foodPic ? domain+item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill"></image>
+      <view class="course-info">
+        <text class="course">食物名称:{{item.foodName}}</text>
+        <text class="course">食物能量:{{item.foodNl}}千卡/每100克</text>
+      </view>
+    </navigator>
+  </block>
+
+  <view class="list-status" wx:if="{{loadingMore}}">加载中…</view>
+  <view class="list-status retry" wx:elif="{{error}}" bindtap="retryLoad">{{error}}</view>
+  <view class="list-status" wx:elif="{{!finished && swList.length}}">上拉加载更多</view>
+  <view class="list-status" wx:elif="{{finished && swList.length}}">没有更多了</view>
+
+  <view class="list-empty" wx:if="{{searched && !loading && !swList.length && !error}}">
+    <text class="list-empty-title">没有找到相关食物</text>
+    <text class="list-empty-desc">换个关键词试试。</text>
+  </view>
+</view>
+<text class="list-loading" wx:if="{{loading}}">正在搜索…</text>

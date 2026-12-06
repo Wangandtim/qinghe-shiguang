@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxAnswerMapper">
+    
+    <resultMap type="WxAnswer" id="WxAnswerResult">
+        <result property="answerId"    column="answer_id"    />
+        <result property="answerTg"    column="answer_tg"    />
+        <result property="answerA"    column="answer_a"    />
+        <result property="answerB"    column="answer_b"    />
+        <result property="answerC"    column="answer_c"    />
+        <result property="answerD"    column="answer_d"    />
+        <result property="answerRight"    column="answer_right"    />
+        <result property="answerJs"    column="answer_js"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxAnswerVo">
+        select answer_id, answer_tg, answer_a, answer_b, answer_c, answer_d, answer_right, answer_js, create_time from wx_answer
+    </sql>
+
+    <select id="selectWxAnswerList" parameterType="WxAnswer" resultMap="WxAnswerResult">
+        <include refid="selectWxAnswerVo"/>
+        <where>  
+            <if test="answerId != null "> and answer_id = #{answerId}</if>
+            <if test="answerTg != null  and answerTg != ''"> and answer_tg like concat('%', #{answerTg}, '%')</if>
+            <if test="answerA != null  and answerA != ''"> and answer_a = #{answerA}</if>
+            <if test="answerB != null  and answerB != ''"> and answer_b = #{answerB}</if>
+            <if test="answerC != null  and answerC != ''"> and answer_c = #{answerC}</if>
+            <if test="answerD != null  and answerD != ''"> and answer_d = #{answerD}</if>
+            <if test="answerRight != null  and answerRight != ''"> and answer_right = #{answerRight}</if>
+            <if test="answerJs != null  and answerJs != ''"> and answer_js = #{answerJs}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxAnswerByAnswerId" parameterType="Long" resultMap="WxAnswerResult">
+        <include refid="selectWxAnswerVo"/>
+        where answer_id = #{answerId}
+    </select>
+        
+    <insert id="insertWxAnswer" parameterType="WxAnswer" useGeneratedKeys="true" keyProperty="answerId">
+        insert into wx_answer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="answerTg != null">answer_tg,</if>
+            <if test="answerA != null">answer_a,</if>
+            <if test="answerB != null">answer_b,</if>
+            <if test="answerC != null">answer_c,</if>
+            <if test="answerD != null">answer_d,</if>
+            <if test="answerRight != null">answer_right,</if>
+            <if test="answerJs != null">answer_js,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="answerTg != null">#{answerTg},</if>
+            <if test="answerA != null">#{answerA},</if>
+            <if test="answerB != null">#{answerB},</if>
+            <if test="answerC != null">#{answerC},</if>
+            <if test="answerD != null">#{answerD},</if>
+            <if test="answerRight != null">#{answerRight},</if>
+            <if test="answerJs != null">#{answerJs},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxAnswer" parameterType="WxAnswer">
+        update wx_answer
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="answerTg != null">answer_tg = #{answerTg},</if>
+            <if test="answerA != null">answer_a = #{answerA},</if>
+            <if test="answerB != null">answer_b = #{answerB},</if>
+            <if test="answerC != null">answer_c = #{answerC},</if>
+            <if test="answerD != null">answer_d = #{answerD},</if>
+            <if test="answerRight != null">answer_right = #{answerRight},</if>
+            <if test="answerJs != null">answer_js = #{answerJs},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where answer_id = #{answerId}
+    </update>
+
+    <delete id="deleteWxAnswerByAnswerId" parameterType="Long">
+        delete from wx_answer where answer_id = #{answerId}
+    </delete>
+
+    <delete id="deleteWxAnswerByAnswerIds" parameterType="String">
+        delete from wx_answer where answer_id in 
+        <foreach item="answerId" collection="array" open="(" separator="," close=")">
+            #{answerId}
+        </foreach>
+    </delete>
+</mapper>

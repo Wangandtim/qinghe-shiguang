@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxUserMapper">
+    
+    <resultMap type="WxUser" id="WxUserResult">
+        <result property="userId"    column="user_id"    />
+        <result property="nickName"    column="nickName"    />
+        <result property="avatarUrl"    column="avatarUrl"    />
+        <result property="openId"    column="openId"    />
+    </resultMap>
+
+    <sql id="selectWxUserVo">
+        select user_id, nickName, avatarUrl, openId from wx_user
+    </sql>
+
+    <select id="selectWxUserList" parameterType="WxUser" resultMap="WxUserResult">
+        <include refid="selectWxUserVo"/>
+        <where>  
+            <if test="userId != null "> and user_id = #{userId}</if>
+            <if test="nickName != null  and nickName != ''"> and nickName = #{nickName}</if>
+            <if test="avatarUrl != null  and avatarUrl != ''"> and avatarUrl = #{avatarUrl}</if>
+            <if test="openId != null  and openId != ''"> and openId = #{openId}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxUserByUserId" parameterType="Long" resultMap="WxUserResult">
+        <include refid="selectWxUserVo"/>
+        where user_id = #{userId}
+    </select>
+        
+    <insert id="insertWxUser" parameterType="WxUser" useGeneratedKeys="true" keyProperty="userId">
+        insert into wx_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nickName != null">nickName,</if>
+            <if test="avatarUrl != null">avatarUrl,</if>
+            <if test="openId != null">openId,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nickName != null">#{nickName},</if>
+            <if test="avatarUrl != null">#{avatarUrl},</if>
+            <if test="openId != null">#{openId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxUser" parameterType="WxUser">
+        update wx_user
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nickName != null">nickName = #{nickName},</if>
+            <if test="avatarUrl != null">avatarUrl = #{avatarUrl},</if>
+            <if test="openId != null">openId = #{openId},</if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteWxUserByUserId" parameterType="Long">
+        delete from wx_user where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteWxUserByUserIds" parameterType="String">
+        delete from wx_user where user_id in 
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+</mapper>

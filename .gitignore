@@ -1,0 +1,26 @@
+.local/
+*.log
+wx_serve/logs/
+wx_serve/data/
+**/target/
+**/node_modules/
+wx_admin/dist/
+
+# Local credentials, IDE state and original data export
+.env
+.env.local
+.env.*.local
+**/.idea/
+**/.vscode/
+*.iml
+*.suo
+*.user
+**/project.private.config.json
+wx_jkys_v4.sql
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.DS_Store
+Thumbs.db

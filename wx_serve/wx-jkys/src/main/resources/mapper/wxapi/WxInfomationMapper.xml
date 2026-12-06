@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxInfomationMapper">
+    
+    <resultMap type="WxInfomation" id="WxInfomationResult">
+        <result property="recordId"    column="record_id"    />
+        <result property="infoTitle"    column="info_title"    />
+        <result property="infoContent"    column="info_content"    />
+        <result property="infoImage"    column="info_image"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxInfomationVo">
+        select record_id, info_title, info_content, info_image, create_time from wx_infomation
+    </sql>
+
+    <select id="selectWxInfomationList" parameterType="WxInfomation" resultMap="WxInfomationResult">
+        <include refid="selectWxInfomationVo"/>
+        <where>  
+            <if test="recordId != null "> and record_id = #{recordId}</if>
+            <if test="infoTitle != null  and infoTitle != ''"> and info_title = #{infoTitle}</if>
+            <if test="infoContent != null  and infoContent != ''"> and info_content = #{infoContent}</if>
+            <if test="infoImage != null  and infoImage != ''"> and info_image = #{infoImage}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxInfomationByRecordId" parameterType="Long" resultMap="WxInfomationResult">
+        <include refid="selectWxInfomationVo"/>
+        where record_id = #{recordId}
+    </select>
+        
+    <insert id="insertWxInfomation" parameterType="WxInfomation" useGeneratedKeys="true" keyProperty="recordId">
+        insert into wx_infomation
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="infoTitle != null">info_title,</if>
+            <if test="infoContent != null">info_content,</if>
+            <if test="infoImage != null">info_image,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="infoTitle != null">#{infoTitle},</if>
+            <if test="infoContent != null">#{infoContent},</if>
+            <if test="infoImage != null">#{infoImage},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxInfomation" parameterType="WxInfomation">
+        update wx_infomation
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="infoTitle != null">info_title = #{infoTitle},</if>
+            <if test="infoContent != null">info_content = #{infoContent},</if>
+            <if test="infoImage != null">info_image = #{infoImage},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where record_id = #{recordId}
+    </update>
+
+    <delete id="deleteWxInfomationByRecordId" parameterType="Long">
+        delete from wx_infomation where record_id = #{recordId}
+    </delete>
+
+    <delete id="deleteWxInfomationByRecordIds" parameterType="String">
+        delete from wx_infomation where record_id in 
+        <foreach item="recordId" collection="array" open="(" separator="," close=")">
+            #{recordId}
+        </foreach>
+    </delete>
+</mapper>

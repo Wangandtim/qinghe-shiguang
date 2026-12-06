@@ -1,0 +1,102 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">健康餐品</view>
+</cu-custom>
+<view class="health-page">
+  <text class="micro-label">EAT WELL · ONE DISH AT A TIME</text>
+  <text class="page-title">今天，吃点什么好？</text>
+  <text class="page-subtitle">按餐次挑选家常菜，营养数据为每 100 克估算值。</text>
+
+  <view class="meal-plan" wx:if="{{mealPlan && mealPlan.profileComplete && mealPlan.meals.length === 3}}">
+    <view class="meal-plan-head">
+      <text class="meal-plan-title">今日三餐 · 为你搭配</text>
+      <text class="meal-plan-refresh" catchtap="refreshAllMeals">换一套</text>
+    </view>
+
+    <view class="meal-plan-meta" bindtap="openMealDetail">
+      <text class="meal-plan-profile">{{mealPlan.compactProfileLine}}</text>
+      <text class="meal-plan-kcal">{{mealPlan.summaryKcalActual}}/{{mealPlan.summaryKcalTarget}}kcal</text>
+    </view>
+
+    <view class="meal-plan-rows">
+      <view
+        class="meal-plan-row {{index > 0 ? 'split' : ''}}"
+        wx:for="{{mealPlan.compactMeals}}"
+        wx:key="mealType"
+        data-meal-type="{{item.mealType}}"
+        bindtap="openMealDetail"
+      >
+        <view class="meal-plan-row-left">
+          <text class="meal-plan-row-label">{{item.label}}</text>
+          <text class="meal-plan-row-target">{{item.targetKcal}}kcal</text>
+        </view>
+        <text class="meal-plan-row-dishes">{{item.dishText}}</text>
+        <text class="meal-plan-row-swap" data-meal-type="{{item.mealType}}" catchtap="swapMeal">换一换 ›</text>
+      </view>
+    </view>
+
+    <view class="meal-plan-more" bindtap="openMealDetail">查看完整搭配 →</view>
+  </view>
+
+  <view class="filter-tabs">
+    <view
+      wx:for="{{mealTabs}}"
+      wx:key="*this"
+      class="filter-tab {{currentTab == index ? 'active' : ''}}"
+      data-index="{{index}}"
+      bindtap="switchMeal"
+    >{{item}}</view>
+  </view>
+
+  <view class="food-grid">
+    <navigator
+      wx:for="{{dishList}}"
+      wx:key="dishId"
+      class="food-tile"
+      url="/pages/dish/dish-details/dish-details?id={{item.dishId}}"
+    >
+      <image
+        class="food-media"
+        src="{{item.dishPic ? domain + item.dishPic : '/static/brand/qinghe.png'}}"
+        mode="aspectFill"
+        lazy-load
+      ></image>
+      <view class="food-copy">
+        <text class="food-name">{{item.dishName}}</text>
+        <text class="food-energy">{{item.dishNl}} <text class="unit">千卡 / 100克</text></text>
+        <text class="food-meta">{{item.mealType}} · {{item.cookingMethod}}</text>
+        <text class="food-meta" wx:if="{{item.dishTags}}">{{item.dishTags}}</text>
+      </view>
+    </navigator>
+  </view>
+
+  <view class="health-empty" wx:if="{{!loading && !dishList.length}}">
+    <text class="empty-icon cuIcon-rest"></text>
+    <text class="empty-title">暂时没有相关餐品</text>
+    <text class="empty-description">换一个餐次看看，或稍后重试。</text>
+    <button class="health-button" bindtap="retry">重新加载</button>
+  </view>
+
+  <view class="dish-for-you" wx:if="{{forYouVisible && forYouBatch.length}}">
+    <view class="dish-for-you-head">
+      <text class="dish-for-you-title">为你推荐 · 菜品</text>
+      <text class="dish-for-you-more" bindtap="nextForYou" wx:if="{{forYouBatchCount > 1}}">换一批</text>
+    </view>
+    <scroll-view class="dish-for-you-scroll" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+      <view class="dish-for-you-track">
+        <navigator
+          wx:for="{{forYouBatch}}"
+          wx:key="dishId"
+          class="dish-for-you-card"
+          url="/pages/dish/dish-details/dish-details?id={{item.dishId}}"
+        >
+          <image class="dish-for-you-pic" src="{{item.picUrl}}" mode="aspectFill" lazy-load></image>
+          <text class="dish-for-you-name">{{item.dishName}}</text>
+          <text class="dish-for-you-meta">{{item.mealType}} · {{item.dishNl}}kcal/100g</text>
+        </navigator>
+      </view>
+    </scroll-view>
+  </view>
+
+  <text class="health-footer" wx:if="{{loading}}">正在准备健康餐品…</text>
+</view>

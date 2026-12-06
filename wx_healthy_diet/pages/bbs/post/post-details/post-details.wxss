@@ -1,0 +1,263 @@
+.page-container {
+  padding: 30rpx;
+}
+
+.content-card {
+  background: #ffffff;
+  border-radius: 20rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+}
+
+.food-info {
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: none;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 10rpx;
+}
+
+.nickname {
+  font-size: 38rpx;
+  color: rgb(0, 0, 0);
+}
+
+.info-item {
+  margin-bottom: 10px; /* 调整每行文字之间的间距 */
+  font-size: 20px;
+  color: rgb(0, 0, 0);
+}
+
+.lt-pic {
+  width: 100%;
+  height: 550rpx;
+  border-radius: 10rpx;
+  object-fit: cover;
+}
+
+.evaluation-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  padding: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 阴影效果 */
+  border-radius: 15px; /* 四周曲线 */
+  border: 1px solid #ddd; /* 边框 */
+  margin-top: 40rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-right: 15px;
+}
+
+.name {
+  font-size: 16px;
+  color: rgb(0, 0, 0);
+}
+
+.content-c {
+  flex: 1;
+  font-size: 14px;
+  color: rgb(58, 57, 57);
+}
+
+.input-name{
+  width: 99%;
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid rgb(0, 0, 0);
+  border-radius: 5px;
+  margin-top: 20px;
+  left: 5rpx;
+  height: 100px; /* 你可以根据需要调整高度值 */
+}
+
+.notice {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin: 20rpx;
+  border-left: 6rpx solid #0b83e6;
+  padding-left: 8rpx;
+}
+
+.appointment-button {
+  margin-top: 20px;
+  padding: 0px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  width: 400rpx;
+  height: 100rpx;
+}
+
+.fixed-button {
+  width: 100%;
+  position: fixed;
+  bottom: 20px;
+  text-align: center;
+  padding: 0 30rpx;
+  box-sizing: border-box;
+}
+
+.kd{
+  width: 100%;
+  max-width: 400rpx;
+}
+
+.cu-form-group {
+	background-color: var(--white);
+	padding: 20rpx 30rpx;
+	display: flex;
+	align-items: flex-start;
+	min-height: 80rpx;
+	width: 100%;
+	border-radius: 20rpx;
+	justify-content: space-between;
+}
+
+.cu-form-group textarea {
+	width: 100%;
+	padding: 0;
+	margin: 0;
+	min-height: 80rpx;
+	line-height: 1.2;
+}
+
+.comments-section {
+  padding: 30rpx;
+  background: #fff;
+}
+
+.comments-header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #eee;
+}
+
+.comments-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.comments-count {
+  margin-left: 20rpx;
+  font-size: 28rpx;
+  color: #999;
+}
+
+.comments-list {
+  padding: 20rpx 0;
+}
+
+.comment-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.comment-user {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.comment-avatar {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+}
+
+.comment-info {
+  flex: 1;
+}
+
+.comment-nickname {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  display: block;
+}
+
+.comment-time {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+  display: block;
+}
+
+.comment-content {
+  font-size: 28rpx;
+  color: #666;
+  line-height: 1.6;
+  padding: 0 0 0 80rpx;
+}
+
+.no-comments {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+.comment-input-area {
+  padding: 20rpx 30rpx;
+  background: #fff;
+  margin-top: 20rpx;
+}
+
+.comment-input-area textarea {
+  width: 100%;
+  height: 120rpx;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  background: #f8f8f8;
+  margin-bottom: 20rpx;
+}
+
+.submit-btn {
+  width: 160rpx;
+  height: 70rpx;
+  font-size: 28rpx;
+  margin: 0;
+  float: right;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+

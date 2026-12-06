@@ -1,0 +1,59 @@
+<view class="health-brief" wx:if="{{!legacyMode && articles.length}}">
+  <view class="brief-heading">
+    <view class="brief-heading-copy">
+      <text class="brief-title">健康小速览</text>
+      <text class="brief-subtitle">每天一点，吃得更明白</text>
+    </view>
+    <view class="brief-actions">
+      <view class="brief-action" hover-class="brief-action--hover" hover-stay-time="90" bindtap="onRefresh">
+        <text class="brief-action-icon">↻</text>
+        <text>换一批</text>
+      </view>
+      <view class="brief-action" wx:if="{{searchEnabled}}" hover-class="brief-action--hover" hover-stay-time="90" bindtap="onSearch">搜期刊 ↗</view>
+    </view>
+  </view>
+
+  <view class="brief-list {{leaving ? 'brief-list--leaving' : ''}}">
+    <view
+      wx:for="{{articles}}"
+      wx:key="articleId"
+      class="brief-card {{entering ? 'brief-card--entering' : ''}}"
+      data-index="{{index}}"
+      bindtap="onOpen"
+    >
+      <view class="brief-card-surface" hover-class="brief-card-surface--pressed" hover-stay-time="120">
+        <image class="brief-card-cover" src="{{item.coverImage}}" mode="aspectFill" lazy-load></image>
+        <view class="brief-card-body">
+          <text class="brief-card-title">{{item.title}}</text>
+          <text class="brief-card-summary">{{item.summary}}</text>
+          <view class="brief-card-meta">
+            <text class="brief-card-source">{{item.sourceName}}</text>
+            <text class="brief-card-divider" wx:if="{{item.tagLine}}">·</text>
+            <text class="brief-card-tag" wx:if="{{item.tagLine}}">{{item.tagLine}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <text class="brief-disclaimer">仅科普，不构成医疗建议</text>
+</view>
+
+<view class="health-brief health-brief--legacy" wx:if="{{legacyMode}}">
+  <view class="brief-heading">
+    <text class="brief-title">饮食小读物</text>
+    <text class="brief-action brief-action--static">把知识吃进日常</text>
+  </view>
+  <navigator
+    class="brief-legacy-card"
+    wx:for="{{legacyArticles}}"
+    wx:key="recordId"
+    url="/pages/news/news?id={{item.recordId}}"
+  >
+    <image class="brief-legacy-image" src="{{item.infoImage ? domain + item.infoImage : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image>
+    <view class="brief-legacy-copy">
+      <text class="brief-legacy-title">{{item.infoTitle}}</text>
+      <text class="brief-legacy-meta">饮食知识 · 一起学习</text>
+    </view>
+  </navigator>
+</view>

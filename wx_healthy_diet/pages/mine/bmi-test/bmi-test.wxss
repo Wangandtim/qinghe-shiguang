@@ -1,0 +1,33 @@
+.button-container {
+  width: 100%;
+}
+
+.button {
+  background-color: #12b886;
+  /* 按钮背景色 */
+  color: white;
+  border-radius: 50rpx;
+  text-align: center;
+  padding: 20rpx;
+  margin-top: 570rpx;
+  height: 85rpx;
+  /* 输入框的高度 */
+  width: 700rpx;
+  margin-left: 25rpx;
+}
+
+.fixed-button {
+  width: 100%;
+  position: fixed;
+  bottom: 30px; /* 距离底部的高度，根据需要调整 */
+  text-align: center;
+}
+.explanation {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #ffffff;
+  color: rgb(0, 0, 0);
+  border-radius: 10px;
+  font-size: 20px;
+}

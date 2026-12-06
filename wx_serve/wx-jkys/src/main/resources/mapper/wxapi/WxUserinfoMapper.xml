@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxUserinfoMapper">
+    <resultMap type="WxUserinfo" id="WxUserinfoResult">
+        <result property="userId" column="user_id"/>
+        <result property="userNk" column="user_nk"/>
+        <result property="userName" column="user_name"/>
+        <result property="userSex" column="user_sex"/>
+        <result property="userBr" column="user_br"/>
+        <result property="userSg" column="user_sg"/>
+        <result property="userTz" column="user_tz"/>
+        <result property="activityLevel" column="activity_level"/>
+        <result property="fitnessGoal" column="fitness_goal"/>
+        <result property="dietPreferences" column="diet_preferences"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="selectWxUserinfoVo">
+        select user_id,
+               user_nk,
+               user_name,
+               user_sex,
+               user_br,
+               user_sg,
+               user_tz,
+               activity_level,
+               fitness_goal,
+               diet_preferences,
+               create_time
+        from wx_userinfo
+    </sql>
+
+    <select id="selectWxUserinfoList" parameterType="WxUserinfo" resultMap="WxUserinfoResult">
+        <include refid="selectWxUserinfoVo"/>
+        <where>
+            <if test="userId != null ">
+                and user_id = #{userId}
+            </if>
+            <if test="userNk != null  and userNk != ''">
+                and user_nk = #{userNk}
+            </if>
+            <if test="userName != null  and userName != ''">
+                and user_name = #{userName}
+            </if>
+            <if test="userSex != null  and userSex != ''">
+                and user_sex = #{userSex}
+            </if>
+            <if test="userBr != null  and userBr != ''">
+                and user_br = #{userBr}
+            </if>
+            <if test="userSg != null  and userSg != ''">
+                and user_sg = #{userSg}
+            </if>
+            <if test="userTz != null  and userTz != ''">
+                and user_tz = #{userTz}
+            </if>
+            <if test="activityLevel != null  and activityLevel != ''">
+                and activity_level = #{activityLevel}
+            </if>
+            <if test="fitnessGoal != null  and fitnessGoal != ''">
+                and fitness_goal = #{fitnessGoal}
+            </if>
+            <if test="dietPreferences != null  and dietPreferences != ''">
+                and diet_preferences = #{dietPreferences}
+            </if>
+            <if test="createTime != null ">
+                and create_time = #{createTime}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectWxUserinfoByUserId" parameterType="Long" resultMap="WxUserinfoResult">
+        <include refid="selectWxUserinfoVo"/>
+        where user_id = #{userId}
+    </select>
+
+    <insert id="insertWxUserinfo" parameterType="WxUserinfo" useGeneratedKeys="true" keyProperty="userId">
+        insert into wx_userinfo
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userNk != null">
+                user_nk,
+            </if>
+            <if test="userName != null">
+                user_name,
+            </if>
+            <if test="userSex != null">
+                user_sex,
+            </if>
+            <if test="userBr != null">
+                user_br,
+            </if>
+            <if test="userSg != null">
+                user_sg,
+            </if>
+            <if test="userTz != null">
+                user_tz,
+            </if>
+            <if test="activityLevel != null">
+                activity_level,
+            </if>
+            <if test="fitnessGoal != null">
+                fitness_goal,
+            </if>
+            <if test="dietPreferences != null">
+                diet_preferences,
+            </if>
+            <if test="createTime != null">
+                create_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userNk != null">
+                #{userNk},
+            </if>
+            <if test="userName != null">
+                #{userName},
+            </if>
+            <if test="userSex != null">
+                #{userSex},
+            </if>
+            <if test="userBr != null">
+                #{userBr},
+            </if>
+            <if test="userSg != null">
+                #{userSg},
+            </if>
+            <if test="userTz != null">
+                #{userTz},
+            </if>
+            <if test="activityLevel != null">
+                #{activityLevel},
+            </if>
+            <if test="fitnessGoal != null">
+                #{fitnessGoal},
+            </if>
+            <if test="dietPreferences != null">
+                #{dietPreferences},
+            </if>
+            <if test="createTime != null">
+                #{createTime},
+            </if>
+        </trim>
+    </insert>
+
+    <update id="updateWxUserinfo" parameterType="WxUserinfo">
+        update wx_userinfo
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userNk != null">
+                user_nk = #{userNk},
+            </if>
+            <if test="userName != null">
+                user_name = #{userName},
+            </if>
+            <if test="userSex != null">
+                user_sex = #{userSex},
+            </if>
+            <if test="userBr != null">
+                user_br = #{userBr},
+            </if>
+            <if test="userSg != null">
+                user_sg = #{userSg},
+            </if>
+            <if test="userTz != null">
+                user_tz = #{userTz},
+            </if>
+            <if test="activityLevel != null">
+                activity_level = #{activityLevel},
+            </if>
+            <if test="fitnessGoal != null">
+                fitness_goal = #{fitnessGoal},
+            </if>
+            <if test="dietPreferences != null">
+                diet_preferences = #{dietPreferences},
+            </if>
+            <if test="createTime != null">
+                create_time = #{createTime},
+            </if>
+        </trim>
+        where user_id = #{userId}
+    </update>
+
+    <update id="updateWxUserinfoProfile" parameterType="WxUserinfo">
+        update wx_userinfo
+        set activity_level = #{activityLevel},
+            fitness_goal = #{fitnessGoal},
+            diet_preferences = #{dietPreferences}
+        where user_id = #{userId}
+    </update>
+
+    <delete id="deleteWxUserinfoByUserId" parameterType="Long">
+        delete
+        from wx_userinfo
+        where user_id = #{userId}
+    </delete>
+
+    <delete id="deleteWxUserinfoByUserIds" parameterType="String">
+        delete from wx_userinfo where user_id in
+        <foreach item="userId" collection="array" open="(" separator="," close=")">
+            #{userId}
+        </foreach>
+    </delete>
+
+    <select id="selectWxUserinfoByUserNk" parameterType="String" resultMap="WxUserinfoResult">
+        <include refid="selectWxUserinfoVo"/>
+        <where>
+            <if test="userNk != null  and userNk != ''">
+                and user_nk = #{userNk}
+            </if>
+        </where>
+    </select>
+</mapper>

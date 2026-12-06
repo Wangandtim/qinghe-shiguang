@@ -1,0 +1,15 @@
+<cu-custom bgColor="bg-white"><view slot="content" class="brand-inline"><image src="/static/brand/qinghe.png" mode="aspectFit"></image><text>青禾食光</text></view></cu-custom>
+<view class="health-page">
+  <text class="micro-label">EAT WELL · LIVE WELL</text><text class="page-title">把健康，放进每一餐。</text><text class="page-subtitle">认识食物，记录日常，慢慢养成好习惯。</text>
+  <navigator class="health-search" url="/pages/search/food-search/food-search"><text class="cuIcon-search"></text><text>今天想了解什么食物？</text></navigator>
+  <view class="health-hero"><image src="{{domain + '/profile/ui/meal-hero.jpg'}}" mode="aspectFill"></image><view class="hero-copy"><text class="micro-label">A LITTLE FRESHNESS EVERY DAY</text><text class="hero-title">新鲜一点，生活轻盈一点。</text></view></view>
+  <view class="category-grid"><navigator class="category-item" url="/pages/food/food-list/food-list?type=1"><view class="category-icon"><image src="/images/js.png"></image></view><text>主食</text></navigator><navigator class="category-item" url="/pages/food/food-list/food-list?type=2"><view class="category-icon"><image src="/images/lb.png"></image></view><text>蔬菜</text></navigator><navigator class="category-item" url="/pages/food/food-list/food-list?type=3"><view class="category-icon"><image src="/images/sm.png"></image></view><text>水果</text></navigator><navigator class="category-item" url="/pages/food/food-list/food-list?type=4"><view class="category-icon"><image src="/images/cz.png"></image></view><text>奶类</text></navigator><navigator class="category-item" url="/pages/food/food-list/food-list?type=5"><view class="category-icon"><image src="/images/tt.png"></image></view><text>肉蛋</text></navigator></view>
+  <navigator class="habit-card" url="/pages/diet-record/diet-record/diet-record" open-type="switchTab"><view class="habit-icon"><text class="cuIcon-edit"></text></view><view class="habit-copy"><text class="habit-title">今天，也要好好吃饭</text><text class="habit-description">记下每一餐，看见日常的小改变</text></view><text class="habit-action">去记录 →</text></navigator>
+  <view class="section-heading"><text class="section-title">食物灵感</text><navigator class="section-link" url="/pages/recommend/recommend" open-type="switchTab">发现更多 →</navigator></view>
+  <view class="food-grid"><navigator wx:for="{{featuredFoods}}" wx:key="foodId" class="food-tile" url="/pages/food/food-details/food-details?id={{item.foodId}}"><image class="food-media" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image><view class="food-copy"><text class="food-name">{{item.foodName}}</text><text class="food-energy">{{item.foodNl}} <text class="unit">千卡 / 100克</text></text><text class="food-meta">查看完整营养档案</text></view></navigator></view>
+  <view class="health-empty" wx:if="{{!featuredFoods.length}}"><text class="empty-title">{{loadingFoods ? '正在准备新鲜食物…' : '食物暂未加载'}}</text><text class="empty-description">{{loadingFoods ? '稍等一下，好好吃饭的灵感就来了' : '请稍后重试，或使用上方搜索'}}</text><button wx:if="{{!loadingFoods}}" class="health-button" bindtap="getFeaturedFoods">重新加载</button></view>
+  <health-brief />
+  <text class="health-footer">好好吃饭，是生活里温柔的小事</text>
+</view>
+
+<qinghe-tab-bar />

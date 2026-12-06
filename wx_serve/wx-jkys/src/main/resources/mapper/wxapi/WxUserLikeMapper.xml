@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxUserLikeMapper">
+
+    <resultMap type="WxUserLike" id="WxUserLikeResult">
+        <result property="id" column="id" />
+        <result property="userNk" column="user_nk" />
+        <result property="itemType" column="item_type" />
+        <result property="itemId" column="item_id" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="selectWxUserLikeVo">
+        select id, user_nk, item_type, item_id, create_time from wx_user_like
+    </sql>
+
+    <select id="selectWxUserLike" resultMap="WxUserLikeResult">
+        <include refid="selectWxUserLikeVo" />
+        where user_nk = #{userNk} and item_type = #{itemType} and item_id = #{itemId}
+        limit 1
+    </select>
+
+    <select id="selectWxUserLikeList" resultMap="WxUserLikeResult">
+        <include refid="selectWxUserLikeVo" />
+        where user_nk = #{userNk} and item_type = #{itemType}
+        order by create_time desc, id desc
+    </select>
+
+    <select id="selectWxUserLikeIds" resultType="java.lang.Long">
+        select item_id from wx_user_like
+        where user_nk = #{userNk} and item_type = #{itemType}
+        order by create_time desc, id desc
+    </select>
+
+    <insert id="insertWxUserLike" parameterType="WxUserLike" useGeneratedKeys="true" keyProperty="id">
+        insert into wx_user_like (user_nk, item_type, item_id, create_time)
+        values (#{userNk}, #{itemType}, #{itemId}, #{createTime})
+    </insert>
+
+    <delete id="deleteWxUserLike">
+        delete from wx_user_like
+        where user_nk = #{userNk} and item_type = #{itemType} and item_id = #{itemId}
+    </delete>
+
+</mapper>

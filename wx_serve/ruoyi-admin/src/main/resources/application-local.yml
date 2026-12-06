@@ -1,0 +1,3 @@
+# Activated only by the loopback local development launcher.
+wechat:
+  local-experience-enabled: true

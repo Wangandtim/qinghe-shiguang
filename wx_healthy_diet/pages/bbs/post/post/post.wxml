@@ -1,0 +1,20 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">发布</view>
+</cu-custom>
+
+
+<view class="cu-form-group">
+  <textarea placeholder="请输入帖子内容" bindinput="bindContentInput" />
+</view>
+
+<button class="cu-btn block line-green margin-tb-sm lg up" style="width: 735rpx " bindtap="uploadFile">
+  <text class="cuIcon-pic">上传照片</text>
+</button>
+<view class="box">
+  <image wx:if="{{imageUrl}}" class="uploaded-image" src="{{imageUrl}}"></image>
+</view>
+
+<view class="fixed-button">
+  <button class="cu-btn round lg light bg-blue shadow" bindtap="onSubmit">发布</button>
+</view>

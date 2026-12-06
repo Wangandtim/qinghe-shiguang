@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxCommentMapper">
+    
+    <resultMap type="WxComment" id="WxCommentResult">
+        <result property="pjId"    column="pj_id"    />
+        <result property="postId"    column="post_id"    />
+        <result property="pjPerson"    column="pj_person"    />
+        <result property="pjPTx"    column="pj_p_tx"    />
+        <result property="pjContent"    column="pj_content"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxCommentVo">
+        select pj_id, post_id, pj_person, pj_p_tx, pj_content, create_time from wx_comment
+    </sql>
+
+    <select id="selectWxCommentList" parameterType="WxComment" resultMap="WxCommentResult">
+        <include refid="selectWxCommentVo"/>
+        <where>  
+            <if test="pjId != null "> and pj_id = #{pjId}</if>
+            <if test="postId != null "> and post_id = #{postId}</if>
+            <if test="pjPerson != null  and pjPerson != ''"> and pj_person = #{pjPerson}</if>
+            <if test="pjPTx != null  and pjPTx != ''"> and pj_p_tx = #{pjPTx}</if>
+            <if test="pjContent != null  and pjContent != ''"> and pj_content = #{pjContent}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxCommentByPjId" parameterType="Long" resultMap="WxCommentResult">
+        <include refid="selectWxCommentVo"/>
+        where pj_id = #{pjId}
+    </select>
+        
+    <insert id="insertWxComment" parameterType="WxComment" useGeneratedKeys="true" keyProperty="pjId">
+        insert into wx_comment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="postId != null">post_id,</if>
+            <if test="pjPerson != null">pj_person,</if>
+            <if test="pjPTx != null">pj_p_tx,</if>
+            <if test="pjContent != null">pj_content,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="postId != null">#{postId},</if>
+            <if test="pjPerson != null">#{pjPerson},</if>
+            <if test="pjPTx != null">#{pjPTx},</if>
+            <if test="pjContent != null">#{pjContent},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxComment" parameterType="WxComment">
+        update wx_comment
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="postId != null">post_id = #{postId},</if>
+            <if test="pjPerson != null">pj_person = #{pjPerson},</if>
+            <if test="pjPTx != null">pj_p_tx = #{pjPTx},</if>
+            <if test="pjContent != null">pj_content = #{pjContent},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where pj_id = #{pjId}
+    </update>
+
+    <delete id="deleteWxCommentByPjId" parameterType="Long">
+        delete from wx_comment where pj_id = #{pjId}
+    </delete>
+
+    <delete id="deleteWxCommentByPjIds" parameterType="String">
+        delete from wx_comment where pj_id in 
+        <foreach item="pjId" collection="array" open="(" separator="," close=")">
+            #{pjId}
+        </foreach>
+    </delete>
+</mapper>

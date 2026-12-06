@@ -1,0 +1,145 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">添加记录</view>
+</cu-custom>
+
+<view class="add-page">
+  <view class="cu-bar bg-white search">
+    <view class="search-form round">
+      <text class="cuIcon-search"></text>
+      <input type="text" placeholder="搜索食物，如牛奶、鸡蛋" bindinput="getSearchBoxValue" value="{{searchValue}}" confirm-type="search" bindconfirm="onSearch"></input>
+    </view>
+    <view class="action">
+      <button class="cu-btn light bg-green shadow-blur round" bindtap="onSearch" style="width:120rpx;">搜索</button>
+    </view>
+  </view>
+
+  <block wx:if="{{!searched}}">
+    <view class="suggest-loading" wx:if="{{suggestLoading}}">正在准备推荐…</view>
+
+    <view class="quick-section" wx:if="{{recentFoods.length}}">
+      <text class="quick-title">最近吃过</text>
+      <scroll-view class="quick-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+        <view class="quick-track">
+          <view
+            class="quick-card"
+            wx:for="{{recentFoods}}"
+            wx:key="foodId"
+            data-food-id="{{item.foodId}}"
+            bindtap="openPortion"
+          >
+            <image class="quick-thumb" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image>
+            <text class="quick-name">{{item.foodName}}</text>
+            <text class="quick-kcal">{{item.foodNl}} kcal/100g</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="quick-section" wx:if="{{frequentFoods.length}}">
+      <text class="quick-title">常吃</text>
+      <scroll-view class="quick-scroll" scroll-x="{{true}}" show-scrollbar="{{false}}">
+        <view class="quick-track">
+          <view
+            class="quick-card"
+            wx:for="{{frequentFoods}}"
+            wx:key="foodId"
+            data-food-id="{{item.foodId}}"
+            bindtap="openPortion"
+          >
+            <image class="quick-thumb" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image>
+            <text class="quick-name">{{item.foodName}}</text>
+            <text class="quick-kcal">{{item.foodNl}} kcal/100g</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view class="suggest-section" wx:if="{{recommendFoods.length}}">
+      <text class="quick-title">推荐食物</text>
+      <view class="suggest-list">
+        <view
+          class="suggest-item"
+          wx:for="{{recommendFoods}}"
+          wx:key="foodId"
+          data-food-id="{{item.foodId}}"
+          bindtap="openPortion"
+        >
+          <image class="suggest-thumb" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image>
+          <view class="suggest-info">
+            <text class="suggest-name">{{item.foodName}}</text>
+            <text class="suggest-kcal">{{item.foodNl}} 千卡/100克</text>
+          </view>
+          <text class="suggest-add">＋</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!suggestLoading && !recentFoods.length && !frequentFoods.length && !recommendFoods.length}}">
+      <text class="cuIcon-warn text-gray" style="font-size: 128rpx;"></text>
+      <text>暂时没有推荐，搜索食物开始记录</text>
+    </view>
+  </block>
+
+  <block wx:if="{{searched}}">
+    <view class="search-loading" wx:if="{{searching}}">搜索中…</view>
+    <view class="search-error" wx:if="{{searchError}}">{{searchError}}</view>
+
+    <view class="food-list" wx:if="{{swList.length}}">
+      <view
+        class="food-item"
+        wx:for="{{swList}}"
+        wx:key="foodId"
+        data-food-id="{{item.foodId}}"
+        bindtap="openPortion"
+      >
+        <image class="food-image" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill"></image>
+        <view class="food-info">
+          <view class="food-name">{{item.foodName}}</view>
+          <view class="food-calories">{{item.foodNl}} 千卡/100克</view>
+          <view class="food-note">点一下记录</view>
+        </view>
+        <text class="food-add">＋</text>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!searching && !swList.length && !searchError}}">
+      <text class="cuIcon-warn text-gray" style="font-size: 128rpx;"></text>
+      <text>没有找到相关食物，换个关键词试试</text>
+    </view>
+  </block>
+</view>
+
+<view class="weight-input-modal {{showInput ? 'show' : ''}}">
+  <view class="modal-mask" bindtap="hideModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="title">记录 {{selectedFood.foodName}}</text>
+      <text class="cuIcon-close" bindtap="hideModal"></text>
+    </view>
+    <view class="quick-weight-row">
+      <view
+        wx:for="{{quickWeights}}"
+        wx:key="*this"
+        class="quick-weight {{foodWeight == item ? 'active' : ''}}"
+        data-weight="{{item}}"
+        bindtap="selectWeight"
+      >{{item}}g</view>
+    </view>
+    <view class="input-section {{inputFocus ? 'focus' : ''}}">
+      <input
+        type="number"
+        class="weight-input"
+        placeholder="请输入重量"
+        bindinput="getWeightInput"
+        bindfocus="onInputFocus"
+        bindblur="onInputBlur"
+        value="{{foodWeight}}"
+      />
+      <text class="unit">克</text>
+    </view>
+    <view class="modal-footer">
+      <button class="cu-btn round lg light bg-green shadow" bindtap="onSubmit">确认记录</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">资讯详情</view>
+</cu-custom>
+
+<view class="news-detail">
+  <!-- 标题区域 -->
+  <view class="news-header">
+    <view class="news-title">{{infoTitle}}</view>
+    <view class="news-meta">
+      <text class="news-time">{{createTime}}</text>
+      <text class="news-source">来源: 健康饮食</text>
+      <text class="news-source">分享</text>
+      <button class="share-icon" open-type="share">
+        <text class="cuIcon-share"></text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 主图区域 -->
+  <image class="news-image" src="{{domain + infoImage}}" mode="widthFix"></image>
+  
+  <!-- 内容区域 -->
+  <view class="news-content text-indent">{{infoContent}}</view>
+</view>
+

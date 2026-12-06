@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxDietPlanMapper">
+    
+    <resultMap type="WxDietPlan" id="WxDietPlanResult">
+        <result property="id"    column="id"    />
+        <result property="nickName"    column="nick_name"    />
+        <result property="mealType"    column="meal_type"    />
+        <result property="foodList"    column="food_list"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxDietPlanVo">
+        select id, nick_name, meal_type, food_list, create_time from wx_diet_plan
+    </sql>
+
+    <select id="selectWxDietPlanList" parameterType="WxDietPlan" resultMap="WxDietPlanResult">
+        <include refid="selectWxDietPlanVo"/>
+        <where>  
+            <if test="id != null "> and id = #{id}</if>
+            <if test="nickName != null  and nickName != ''"> and nick_name = #{nickName}</if>
+            <if test="mealType != null  and mealType != ''"> and meal_type = #{mealType}</if>
+            <if test="foodList != null  and foodList != ''"> and food_list = #{foodList}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxDietPlanById" parameterType="Long" resultMap="WxDietPlanResult">
+        <include refid="selectWxDietPlanVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertWxDietPlan" parameterType="WxDietPlan" useGeneratedKeys="true" keyProperty="id">
+        insert into wx_diet_plan
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="nickName != null">nick_name,</if>
+            <if test="mealType != null">meal_type,</if>
+            <if test="foodList != null">food_list,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="nickName != null">#{nickName},</if>
+            <if test="mealType != null">#{mealType},</if>
+            <if test="foodList != null">#{foodList},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxDietPlan" parameterType="WxDietPlan">
+        update wx_diet_plan
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="nickName != null">nick_name = #{nickName},</if>
+            <if test="mealType != null">meal_type = #{mealType},</if>
+            <if test="foodList != null">food_list = #{foodList},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteWxDietPlanById" parameterType="Long">
+        delete from wx_diet_plan where id = #{id}
+    </delete>
+
+    <delete id="deleteWxDietPlanByIds" parameterType="String">
+        delete from wx_diet_plan where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

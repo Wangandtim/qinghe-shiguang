@@ -1,0 +1,53 @@
+<cu-custom bgColor="bg-white"><view slot="content">饮食推荐</view></cu-custom>
+<view class="health-page"><text class="micro-label">FIND YOUR EVERYDAY FAVORITES</text><text class="page-title">发现适合你的好食物</text><text class="page-subtitle">多一种选择，给今天的餐盘一点新灵感。</text><navigator class="health-search" url="/pages/search/recommend-search/recommend-search"><text class="cuIcon-search"></text><text>按热量发现食物</text></navigator>
+<navigator class="dish-entry" url="/pages/dish/dish-list/dish-list"><view><text class="dish-entry-title">今天吃什么？</text><text class="dish-entry-desc">59 道健康餐品，按餐次和做法挑选</text></view><text class="dish-entry-arrow">去看看 →</text></navigator>
+<view class="filter-tabs"><view wx:for="{{healthTabs}}" wx:key="tag" class="filter-tab {{currentTab == index ? 'active' : ''}}" data-current="{{index}}" bindtap="swichNav">{{item.label}}</view></view>
+<view class="food-grid"><navigator wx:for="{{foodList}}" wx:key="foodId" class="food-tile" url="/pages/food/food-details/food-details?id={{item.foodId}}"><image class="food-media" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image><view class="food-copy"><text class="food-name">{{item.foodName}}</text><text class="food-energy">{{item.foodNl}} <text class="unit">千卡 / 100克</text></text><text class="food-meta">蛋白质 {{item.foodDbz}}克 · 脂肪 {{item.foodZf}}克</text></view></navigator></view>
+<view class="list-status" wx:if="{{loadingMore}}">加载中…</view>
+<view class="list-status retry" wx:elif="{{error}}" bindtap="retryLoad">{{error}}</view>
+<view class="list-status" wx:elif="{{pageMode === 'scroll' && !finished && foodList.length}}">上拉加载更多</view>
+<view class="list-status" wx:elif="{{pageMode === 'scroll' && finished && foodList.length}}">没有更多了</view>
+<view class="health-empty" wx:if="{{!loading && !foodList.length && !error}}"><text class="empty-icon cuIcon-search"></text><text class="empty-title">暂时没有相关食物</text><text class="empty-description">试试其他分类，或者搜索你喜欢的食材。</text></view>
+<view class="pager" wx:if="{{foodList.length || loading}}">
+  <view class="pager-row pager-nav-row" wx:if="{{pageMode === 'page'}}">
+    <view class="pager-btn {{pageNum <= 1 || loading ? 'disabled' : ''}}" bindtap="goPrev"><text class="pager-arrow">‹</text><text>上一页</text></view>
+    <text class="pager-indicator">第 {{pageNum}} / {{pageCount}} 页</text>
+    <view class="pager-btn {{pageNum >= pageCount || loading ? 'disabled' : ''}}" bindtap="goNext"><text>下一页</text><text class="pager-arrow">›</text></view>
+  </view>
+  <view class="pager-row pager-tools-row">
+    <view class="pager-mode">
+      <view class="pager-mode-option {{pageMode === 'page' ? 'active' : ''}}" data-mode="page" bindtap="setMode">分页</view>
+      <view class="pager-mode-option {{pageMode === 'scroll' ? 'active' : ''}}" data-mode="scroll" bindtap="setMode">滚动</view>
+    </view>
+    <view class="pager-jump" wx:if="{{pageMode === 'page'}}">
+      <text class="pager-jump-label">跳至</text>
+      <input class="pager-input" type="number" value="{{pageInput}}" placeholder="{{pageNum}}" bindinput="onPageInput" bindconfirm="jumpPage" confirm-type="go"></input>
+      <text class="pager-jump-label">页</text>
+      <view class="pager-jump-btn" bindtap="jumpPage">跳转</view>
+    </view>
+    <text class="pager-scroll-hint" wx:else>上拉自动加载</text>
+  </view>
+</view>
+<view class="for-you-section" wx:if="{{forYouVisible && forYouBatch.length}}">
+  <view class="for-you-head">
+    <text class="for-you-title">为你推荐</text>
+    <text class="for-you-more" bindtap="nextForYou" wx:if="{{forYouBatchCount > 1}}">换一批</text>
+  </view>
+  <scroll-view class="for-you-scroll" scroll-x="{{true}}" enable-flex="{{true}}" show-scrollbar="{{false}}">
+    <view class="for-you-track">
+      <navigator
+        wx:for="{{forYouBatch}}"
+        wx:key="foodId"
+        class="for-you-card"
+        url="/pages/food/food-details/food-details?id={{item.foodId}}"
+      >
+        <image class="for-you-pic" src="{{item.foodPic ? domain + item.foodPic : '/static/brand/qinghe.png'}}" mode="aspectFill" lazy-load></image>
+        <text class="for-you-name">{{item.foodName}}</text>
+        <text class="for-you-meta">{{item.foodNl}}kcal/100g</text>
+      </navigator>
+    </view>
+  </scroll-view>
+</view>
+<text class="health-footer">食物不止一种选择，生活也是</text></view>
+
+<qinghe-tab-bar />

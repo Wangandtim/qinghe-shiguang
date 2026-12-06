@@ -1,0 +1,32 @@
+<cu-custom bgColor="bg-white"><view slot="content">我的生活</view></cu-custom>
+<view class="health-page">
+  <text class="micro-label">A HEALTHIER LITTLE EVERYDAY</text>
+  <text class="page-title">好好生活，从自己开始</text>
+  <text class="page-subtitle">认真吃饭，也认真照顾每一个日常的自己。</text>
+  <view class="profile-welcome">
+    <image wx:if="{{isLogin && avatarUrl}}" class="profile-avatar" src="{{avatarUrl}}" mode="aspectFill" />
+    <view wx:else class="profile-avatar profile-placeholder"><text class="cuIcon-people" /></view>
+    <view class="profile-copy">
+      <text class="profile-name">{{isLogin ? nickName : '你好，饮食同学'}}</text>
+      <text class="profile-note">{{isLogin ? '今天，也要好好吃饭' : '登录，开启你的饮食日常'}}</text>
+    </view>
+    <text wx:if="{{isLogin}}" class="profile-badge">{{loginMode === 'local' ? '本地体验' : '已登录'}}</text>
+  </view>
+  <view wx:if="{{!isLogin}}" class="profile-login-area">
+    <button wx:if="{{localExperienceEnabled}}" class="health-button profile-login" bindtap="handleLocalLogin" loading="{{loginLoading && activeLoginMode === 'local'}}" disabled="{{loginLoading || configLoading}}">本地体验登录</button>
+    <button class="health-button profile-login {{localExperienceEnabled ? 'profile-login-secondary' : ''}}" bindtap="handleWechatLogin" loading="{{loginLoading && activeLoginMode === 'wechat'}}" disabled="{{loginLoading || configLoading}}">{{configLoading ? '连接登录服务中…' : '微信登录'}}</button>
+    <text wx:if="{{localExperienceEnabled}}" class="profile-login-hint">使用独立体验账号，记录会保存在本机服务中</text>
+    <view wx:if="{{loginError}}" class="profile-login-error"><text>{{loginError}}</text><text wx:if="{{!localExperienceEnabled && !wechatConfigured}}" class="profile-retry" bindtap="loadLoginConfig">重新连接</text></view>
+  </view>
+  <view class="section-heading"><text class="section-title">我的健康日常</text><text class="section-link">一点一滴，积累改变</text></view>
+  <view class="profile-menu">
+    <view class="profile-menu-item" data-url="/pages/mine/personal-information/personal-information" bindtap="openAccountPage"><text class="profile-menu-icon cuIcon-profile" /><view><text>个人信息</text><text class="profile-menu-desc">完善我的身体档案</text></view><text class="cuIcon-right" /></view>
+    <view class="profile-menu-item" data-url="/pages/mine/collection/collection" bindtap="openAccountPage"><text class="profile-menu-icon cuIcon-favor" /><view><text>我的收藏</text><text class="profile-menu-desc">把喜欢的食物留下来</text></view><text class="cuIcon-right" /></view>
+    <view class="profile-menu-item" data-url="/pages/bbs/post/my-post/my-post" bindtap="openAccountPage"><text class="profile-menu-icon cuIcon-post" /><view><text>我的分享</text><text class="profile-menu-desc">重温我的餐桌故事</text></view><text class="cuIcon-right" /></view>
+    <navigator class="profile-menu-item" url="/pages/mine/answer/answer"><text class="profile-menu-icon cuIcon-question" /><view><text>饮食小问答</text><text class="profile-menu-desc">认识食物，也认识营养</text></view><text class="cuIcon-right" /></navigator>
+    <navigator class="profile-menu-item" url="/pages/mine/bmi-test/bmi-test"><text class="profile-menu-icon cuIcon-roundcheck" /><view><text>BMI 计算器</text><text class="profile-menu-desc">记录身体的小小变化</text></view><text class="cuIcon-right" /></navigator>
+  </view>
+  <button wx:if="{{isLogin}}" class="profile-logout" bindtap="handleLogout">退出登录</button>
+  <text class="health-footer">每一餐，都是好好生活的开始</text>
+</view>
+<qinghe-tab-bar />

@@ -1,0 +1,9 @@
+:host { display: block; height: calc(142rpx + env(safe-area-inset-bottom)); }
+.tab-shell { position: fixed; z-index: 999; bottom: 0; left: 0; right: 0; padding: 10rpx 23rpx calc(12rpx + env(safe-area-inset-bottom)); background: #f6f7f0; }
+.tab-bar { height: 116rpx; border-radius: 29rpx; background: #fffef9; border: 1rpx solid #e5ebdc; box-shadow: 0 -4rpx 24rpx rgba(48,75,33,.035); display: flex; align-items: center; justify-content: space-around; }
+.tab-item { flex: 1; height: 106rpx; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #89957e; }
+.tab-icon-wrap { height: 55rpx; width: 92rpx; border-radius: 18rpx; display: flex; align-items: center; justify-content: center; }
+.tab-icon { height: 39rpx; width: 39rpx; }
+.tab-label { font-size: 20rpx; line-height: 1.3; margin-top: 7rpx; letter-spacing: 1rpx; }
+.active .tab-icon-wrap { background: #e8efdd; }
+.active .tab-label { color: #2b684c; font-weight: 600; }

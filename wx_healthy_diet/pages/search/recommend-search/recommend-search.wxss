@@ -1,0 +1,78 @@
+.container {
+  padding: 20rpx;
+}
+
+.course-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+  border: 1rpx solid #ddd; /* 添加边框线 */
+  border-radius: 10rpx; /* 圆角边框 */
+  overflow: hidden; /* 隐藏超出边框的内容 */
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1); /* 添加阴影 */
+  background-color: #ffffff; /* 背景色 */
+}
+
+.course-pic {
+  width: 230rpx;
+  height: 300rpx;
+  border-radius: 10rpx; /* Adjust as needed */
+  margin-right: 20rpx;
+}
+
+.course-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column; /* 设置为纵向排列 */
+}
+
+.course {
+  font-size: 32rpx;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.list-status {
+  padding: 24rpx 0 40rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8b9783;
+}
+
+.list-status.retry {
+  color: #b46a35;
+}
+
+.list-loading {
+  display: block;
+  padding: 24rpx 0 40rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #8b9783;
+}
+
+.list-empty {
+  padding: 80rpx 0 100rpx;
+  text-align: center;
+}
+
+.list-empty-title {
+  display: block;
+  font-size: 28rpx;
+  color: #40543b;
+}
+
+.list-empty-desc {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 22rpx;
+  color: #8b9783;
+}
+
+
+
+
+
+
+
+

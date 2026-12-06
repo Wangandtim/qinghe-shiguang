@@ -1,0 +1,26 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">我的帖子</view>
+</cu-custom>
+
+<view class="swiper-tab">
+  <view class="swiper-tab-list {{currentTab==0 ? 'on' : ''}}" data-current="0" bindtap="swichNav">正在审核</view>
+  <view class="swiper-tab-list {{currentTab==1 ? 'on' : ''}}" data-current="1" bindtap="swichNav">审核成功</view>
+  <view class="swiper-tab-list {{currentTab==2 ? 'on' : ''}}" data-current="2" bindtap="swichNav">审核失败</view>
+</view>
+
+<view class="container">
+  <block wx:for="{{TzList}}" wx:key="infoId">
+    <navigator class="course-item" url="/pages/bbs/post/post-details/post-details?id={{item.infoId}}">
+      <view class="course-info">
+        <view class="header">
+          <image class="avatar" src="{{item.infoPic}}" mode="aspectFill"></image>
+          <text class="nickname">发布人:{{item.infoFbr}}</text>
+          <button class=" jl cu-btn round bg-red shadow sm" catchtap="deletePost" data-infoId="{{item.infoId}}">删除</button>
+        </view>
+        <text class="course">{{item.infoContent}}</text>
+        <image class="lt-pic" src="{{domain+ item.infoImage}}" mode="aspectFill"></image>
+      </view>
+    </navigator>
+  </block>
+</view>

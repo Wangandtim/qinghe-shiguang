@@ -1,0 +1,190 @@
+/* 餐品列表复用 styles/health.wxss 的 food-grid / food-tile 样式 */
+
+/* 三餐摘要（收起态，整块约 482rpx） */
+.meal-plan {
+  width: 100%;
+  margin-top: 20rpx;
+  padding: 20rpx 20rpx 10rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(41, 56, 32, 0.06);
+  box-sizing: border-box;
+}
+
+.meal-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56rpx;
+}
+
+.meal-plan-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.meal-plan-refresh {
+  flex-shrink: 0;
+  padding-left: 16rpx;
+  font-size: 22rpx;
+  color: #2d694c;
+}
+
+.meal-plan-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 44rpx;
+  margin-top: 2rpx;
+}
+
+.meal-plan-profile {
+  flex: 1;
+  min-width: 0;
+  margin-right: 12rpx;
+  overflow: hidden;
+  font-size: 20rpx;
+  color: #8b9783;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.meal-plan-kcal {
+  flex-shrink: 0;
+  font-size: 20rpx;
+  color: #6f8064;
+}
+
+.meal-plan-rows {
+  margin-top: 10rpx;
+}
+
+.meal-plan-row {
+  display: flex;
+  align-items: center;
+  height: 96rpx;
+  box-sizing: border-box;
+}
+
+.meal-plan-row.split {
+  border-top: 1rpx solid #f0f2e6;
+}
+
+.meal-plan-row-left {
+  display: flex;
+  align-items: baseline;
+  flex-shrink: 0;
+  width: 168rpx;
+}
+
+.meal-plan-row-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.meal-plan-row-target {
+  margin-left: 8rpx;
+  font-size: 18rpx;
+  color: #8b9783;
+}
+
+.meal-plan-row-dishes {
+  flex: 1;
+  min-width: 0;
+  margin: 0 12rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  color: #40543b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.meal-plan-row-swap {
+  flex-shrink: 0;
+  width: 96rpx;
+  text-align: right;
+  font-size: 19rpx;
+  color: #2d694c;
+}
+
+.meal-plan-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52rpx;
+  border-top: 1rpx solid #f0f2e6;
+  font-size: 22rpx;
+  color: #2d694c;
+}
+
+.dish-for-you {
+  margin-top: 28rpx;
+}
+
+.dish-for-you-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14rpx;
+}
+
+.dish-for-you-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #304e36;
+}
+
+.dish-for-you-more {
+  font-size: 21rpx;
+  color: #2d694c;
+}
+
+.dish-for-you-scroll {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.dish-for-you-track {
+  display: flex;
+}
+
+.dish-for-you-card {
+  flex-shrink: 0;
+  width: 210rpx;
+  margin-right: 16rpx;
+  padding: 12rpx;
+  background: #fff;
+  border-radius: 18rpx;
+  box-shadow: 0 4rpx 14rpx rgba(41, 56, 32, 0.05);
+  box-sizing: border-box;
+}
+
+.dish-for-you-card:last-child {
+  margin-right: 0;
+}
+
+.dish-for-you-pic {
+  width: 186rpx;
+  height: 130rpx;
+  border-radius: 12rpx;
+  background: #eef0e8;
+}
+
+.dish-for-you-name {
+  display: block;
+  margin-top: 10rpx;
+  overflow: hidden;
+  font-size: 22rpx;
+  color: #40543b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.dish-for-you-meta {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 19rpx;
+  color: #8b9783;
+}

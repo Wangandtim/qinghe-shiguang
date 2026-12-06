@@ -1,0 +1,73 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">饮食分析</view>
+</cu-custom>
+
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-header">
+      <text class="title">总体分析</text>
+      <text class="subtitle">共{{analysisData.daysCount}}天记录</text>
+    </view>
+    
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="label">总能量摄入</text>
+        <text class="value">{{analysisData.totalCalories}}</text>
+        <text class="unit">千卡</text>
+      </view>
+      <view class="stats-item">
+        <text class="label">日均能量</text>
+        <text class="value">{{analysisData.averageCalories}}</text>
+        <text class="unit">千卡</text>
+      </view>
+      <view class="stats-item">
+        <text class="label">超标天数</text>
+        <text class="value {{analysisData.overDays > 0 ? 'warning' : ''}}">{{analysisData.overDays}}</text>
+        <text class="unit">天</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 营养素分析 -->
+  <view class="nutrition-card">
+    <view class="card-header">
+      <text class="title">营养素分析</text>
+    </view>
+    
+    <view class="nutrition-list">
+      <view class="nutrition-item">
+        <text class="name">碳水化合物</text>
+        <view class="data">
+          <text>总量: {{analysisData.totalCarbs}}克</text>
+          <text>日均: {{analysisData.averageCarbs}}克</text>
+        </view>
+      </view>
+      <view class="nutrition-item">
+        <text class="name">蛋白质</text>
+        <view class="data">
+          <text>总量: {{analysisData.totalProtein}}克</text>
+          <text>日均: {{analysisData.averageProtein}}克</text>
+        </view>
+      </view>
+      <view class="nutrition-item">
+        <text class="name">脂肪</text>
+        <view class="data">
+          <text>总量: {{analysisData.totalFat}}克</text>
+          <text>日均: {{analysisData.averageFat}}克</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加图表卡片 -->
+  <view class="chart-card">
+    <view class="card-header">
+      <text class="title">营养摄入趋势</text>
+    </view>
+    <view class="chart-container">
+      <ec-canvas id="mychart-dom-bar" canvas-id="mychart-bar" ec="{{ nutritionEc }}" force-use-old-canvas="true"></ec-canvas>
+    </view>
+  </view>
+</view> 

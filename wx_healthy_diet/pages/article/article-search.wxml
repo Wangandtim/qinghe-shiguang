@@ -1,0 +1,91 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">搜期刊</view>
+</cu-custom>
+
+<view class="health-page journal-search-page">
+  <text class="journal-search-title">检索权威期刊</text>
+  <text class="journal-search-subtitle">检索 PubMed / Europe PMC 索引期刊，支持中英文关键词，仅展示题录与摘要节选。</text>
+
+  <view class="journal-search-bar">
+    <input
+      class="journal-search-input"
+      value="{{q}}"
+      placeholder="输入营养、膳食或健康关键词"
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="search"
+    />
+    <button
+      class="journal-search-button {{!canSearch || loading ? 'is-disabled' : ''}}"
+      bindtap="search"
+      loading="{{loading}}"
+      disabled="{{!canSearch || loading}}"
+    >检索</button>
+  </view>
+
+  <text class="journal-search-error" wx:if="{{error}}">{{error}}</text>
+
+  <view class="journal-degraded" wx:if="{{degraded}}">
+    <text class="journal-degraded-text">{{degradedMessage}}</text>
+    <text class="journal-degraded-link" bindtap="loadLocalSelection">本地精选 →</text>
+  </view>
+
+  <view class="journal-recent" wx:if="{{recent.length}}">
+    <text class="journal-recent-label">最近搜索</text>
+    <scroll-view class="journal-recent-scroll" scroll-x>
+      <text
+        wx:for="{{recent}}"
+        wx:key="*this"
+        class="journal-recent-chip"
+        data-q="{{item}}"
+        bindtap="onRecent"
+      >{{item}}</text>
+    </scroll-view>
+  </view>
+
+  <view class="journal-selection" wx:if="{{!searched && items.length}}">
+    <text class="journal-selection-title">编辑精选</text>
+    <text class="journal-selection-desc">先读几篇，或输入关键词检索更多期刊题录</text>
+  </view>
+
+  <view class="journal-skeleton" wx:if="{{loading}}">
+    <view class="journal-skeleton-card" wx:for="{{skeleton}}" wx:key="*this">
+      <view class="journal-skeleton-line journal-skeleton-line--title"></view>
+      <view class="journal-skeleton-line journal-skeleton-line--meta"></view>
+      <view class="journal-skeleton-line journal-skeleton-line--body"></view>
+    </view>
+  </view>
+
+  <view class="journal-result" wx:for="{{items}}" wx:key="key" data-index="{{index}}" bindtap="openItem">
+    <view class="journal-result-cover-wrap">
+      <image class="journal-result-cover" src="{{item.coverImage}}" mode="aspectFill" lazy-load></image>
+    </view>
+    <view class="journal-result-body">
+      <view class="journal-result-head">
+        <text class="journal-result-title">{{item.title}}</text>
+        <text class="journal-source-badge {{item.online ? 'journal-source-badge--online' : 'journal-source-badge--local'}}">{{item.badge}}</text>
+      </view>
+      <text class="journal-result-meta">{{item.metaLine}}</text>
+      <text class="journal-result-abstract">{{item.abstract}}</text>
+    </view>
+  </view>
+
+  <view class="journal-pager" wx:if="{{searched && items.length && !degraded && !localSelection}}">
+    <text class="journal-pager-text" wx:if="{{loadingMore}}">加载中…</text>
+    <text class="journal-pager-retry" wx:elif="{{loadMoreError}}" bindtap="loadMore">{{loadMoreError}}</text>
+    <text class="journal-pager-text" wx:elif="{{!hasMore}}">没有更多了</text>
+    <button class="journal-load-more" size="mini" wx:else bindtap="loadMore">加载更多</button>
+  </view>
+
+  <view class="health-empty" wx:if="{{searched && !loading && !items.length && !error}}">
+    <text class="empty-icon cuIcon-rest"></text>
+    <text class="empty-title">{{degradedMessage || '没有找到相关题录'}}</text>
+    <text class="empty-description">可以换一个更具体的关键词，或查看本地精选。</text>
+    <button class="health-button" bindtap="loadLocalSelection">查看本地精选</button>
+  </view>
+
+  <button class="health-button journal-retry" wx:if="{{error}}" bindtap="search">重新检索</button>
+
+  <text class="journal-search-disclaimer">仅科普，不构成医疗建议；外链仅指向题录/摘要页，不抓取全文。</text>
+</view>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxCollMapper">
+    
+    <resultMap type="WxColl" id="WxCollResult">
+        <result property="collId"    column="coll_id"    />
+        <result property="foodId"    column="food_id"    />
+        <result property="foodPic"    column="food_pic"    />
+        <result property="foodName"    column="food_name"    />
+        <result property="foodNl"    column="food_nl"    />
+        <result property="pr"    column="pr"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxCollVo">
+        select coll_id, food_id, food_pic, food_name, food_nl, pr, create_time from wx_coll
+    </sql>
+
+    <select id="selectWxCollList" parameterType="WxColl" resultMap="WxCollResult">
+        <include refid="selectWxCollVo"/>
+        <where>  
+            <if test="collId != null "> and coll_id = #{collId}</if>
+            <if test="foodId != null "> and food_id = #{foodId}</if>
+            <if test="foodPic != null  and foodPic != ''"> and food_pic = #{foodPic}</if>
+            <if test="foodName != null  and foodName != ''"> and food_name like concat('%', #{foodName}, '%')</if>
+            <if test="foodNl != null  and foodNl != ''"> and food_nl = #{foodNl}</if>
+            <if test="pr != null  and pr != ''"> and pr = #{pr}</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+    </select>
+    
+    <select id="selectWxCollByCollId" parameterType="Long" resultMap="WxCollResult">
+        <include refid="selectWxCollVo"/>
+        where coll_id = #{collId}
+    </select>
+        
+    <insert id="insertWxColl" parameterType="WxColl" useGeneratedKeys="true" keyProperty="collId">
+        insert into wx_coll
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="foodId != null">food_id,</if>
+            <if test="foodPic != null">food_pic,</if>
+            <if test="foodName != null">food_name,</if>
+            <if test="foodNl != null">food_nl,</if>
+            <if test="pr != null">pr,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="foodId != null">#{foodId},</if>
+            <if test="foodPic != null">#{foodPic},</if>
+            <if test="foodName != null">#{foodName},</if>
+            <if test="foodNl != null">#{foodNl},</if>
+            <if test="pr != null">#{pr},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxColl" parameterType="WxColl">
+        update wx_coll
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="foodId != null">food_id = #{foodId},</if>
+            <if test="foodPic != null">food_pic = #{foodPic},</if>
+            <if test="foodName != null">food_name = #{foodName},</if>
+            <if test="foodNl != null">food_nl = #{foodNl},</if>
+            <if test="pr != null">pr = #{pr},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where coll_id = #{collId}
+    </update>
+
+    <delete id="deleteWxCollByCollId" parameterType="Long">
+        delete from wx_coll where coll_id = #{collId}
+    </delete>
+
+    <delete id="deleteWxCollByCollIds" parameterType="String">
+        delete from wx_coll where coll_id in 
+        <foreach item="collId" collection="array" open="(" separator="," close=")">
+            #{collId}
+        </foreach>
+    </delete>
+</mapper>

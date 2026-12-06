@@ -1,0 +1,181 @@
+.container {
+  padding: 20rpx;
+}
+
+.stats-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  margin-bottom: 30rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.date-header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.date {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.main-chart {
+  position: relative;
+  height: 260rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.main-chart .chart-label {
+  position: relative;
+  top: 0;
+  left: 0;
+  transform: none;
+  margin-bottom: 10rpx;
+}
+
+.chart-ring {
+  width: 220rpx;
+  height: 220rpx;
+  position: relative;
+}
+
+.progress-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+}
+
+.inner-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  height: 80%;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.value {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.label {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.sub-charts {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10rpx;
+  margin-top: 20rpx;
+}
+
+.chart-item {
+  width: 160rpx;
+}
+
+.ring-container {
+  width: 140rpx;
+  height: 140rpx;
+  position: relative;
+  margin: 0 auto;
+}
+
+.chart-label {
+  font-size: 26rpx;
+  color: #666;
+  text-align: center;
+  display: block;
+  margin-bottom: 10rpx;
+  font-weight: 500;
+}
+
+/* 颜色设置 */
+.progress-ring.red .value { color: #ff4d4f; }
+.progress-ring.green .value { color: #4fb56c; }
+.progress-ring.blue .value { color: #3498db; }
+.progress-ring.orange .value { color: #f39c12; }
+
+/* 美化日期筛选器样式 */
+.date-filter {
+  background: #fff;
+  padding: 16rpx;
+  margin: 20rpx;
+  border-radius: 12rpx;
+}
+
+.date-range {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12rpx;
+}
+
+.date-item {
+  display: flex;
+  align-items: center;
+  font-size: 26rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.date-separator {
+  padding: 0 20rpx;
+  color: #999;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+/* 美化日期选择器弹窗样式 */
+.picker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+}
+
+.picker-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.picker-content {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  padding: 40rpx 30rpx;
+  border-radius: 24rpx 24rpx 0 0;
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.1);
+}
+
+.picker-header {
+  text-align: center;
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 30rpx;
+  position: relative;
+} 

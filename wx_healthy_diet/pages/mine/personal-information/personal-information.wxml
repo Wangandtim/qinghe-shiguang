@@ -1,0 +1,64 @@
+<cu-custom bgColor="bg-white" isBack="{{true}}">
+  <view slot="backText">返回</view>
+  <view slot="content">个人信息</view>
+</cu-custom>
+
+<view class="profile-page">
+  <view class="profile-hint" wx:if="{{profileHint}}">{{profileHint}}</view>
+
+  <view class="cu-form-group margin-top">
+    <view class="title">用户姓名</view>
+    <input value="{{userName}}" placeholder="请输入您的用户姓名" bindinput="binduserNameInput"></input>
+  </view>
+  <view class="cu-form-group margin-top">
+    <view class="title">用户性别</view>
+    <picker mode="selector" range="{{nameArray}}" value="{{infoNameIndex}}" bindchange="bindsexChange">
+      <view class="picker-text">{{nameArray[infoNameIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="cu-form-group margin-top">
+    <view class="title">出生日期</view>
+    <picker mode="date" start="{{birthStart}}" end="{{birthEnd}}" value="{{userBr}}" bindchange="bindinforqChange">
+      <view class="picker-text">{{userBr}}</view>
+    </picker>
+  </view>
+  <view class="cu-form-group margin-top">
+    <view class="title">身高厘米</view>
+    <input type="digit" value="{{userSg}}" placeholder="120–220" bindinput="bindinfoTelInput"></input>
+  </view>
+  <view class="cu-form-group margin-top">
+    <view class="title">体重千克</view>
+    <input type="digit" value="{{userTz}}" placeholder="30–200" bindinput="bindinfoFixedLineTelInput"></input>
+  </view>
+
+  <view class="cu-form-group margin-top">
+    <view class="title">活动量</view>
+    <picker mode="selector" range="{{activityLabels}}" value="{{activityIndex}}" bindchange="bindActivityChange">
+      <view class="picker-text">{{activityLabels[activityIndex]}}</view>
+    </picker>
+  </view>
+  <view class="cu-form-group margin-top">
+    <view class="title">目标</view>
+    <picker mode="selector" range="{{goalLabels}}" value="{{goalIndex}}" bindchange="bindGoalChange">
+      <view class="picker-text">{{goalLabels[goalIndex]}}</view>
+    </picker>
+  </view>
+
+  <view class="profile-section">
+    <text class="profile-section-title">忌口 / 偏好（可多选）</text>
+    <view class="preference-chips">
+      <view
+        wx:for="{{preferenceOptions}}"
+        wx:key="id"
+        class="preference-chip {{item.selected ? 'active' : ''}}"
+        data-value="{{item.value}}"
+        bindtap="togglePreference"
+      >{{item.label}}</view>
+    </view>
+  </view>
+</view>
+
+<view class="fixed-button">
+  <button class="cu-btn round lg light bg-blue shadow" loading="{{saving}}" bindtap="onAppointment">保存</button>
+</view>

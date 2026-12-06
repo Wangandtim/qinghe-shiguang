@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.jkys.mapper.WxFoodMapper">
+    
+    <resultMap type="WxFood" id="WxFoodResult">
+        <result property="foodId"    column="food_id"    />
+        <result property="foodPic"    column="food_pic"    />
+        <result property="foodName"    column="food_name"    />
+        <result property="foodNl"    column="food_nl"    />
+        <result property="foodDbz"    column="food_dbz"    />
+        <result property="foodZf"    column="food_zf"    />
+        <result property="foodTs"    column="food_ts"    />
+        <result property="foodQw"    column="food_qw"    />
+        <result property="foodGi"    column="food_gi"    />
+        <result property="foodGl"    column="food_gl"    />
+        <result property="foodZl"    column="food_zl"    />
+        <result property="foodType"    column="food_type"    />
+        <result property="foodSpType"    column="food_sp_type"    />
+        <result property="foodTjType"    column="food_tj_type"    />
+        <result property="healthTags"    column="health_tags"    />
+        <result property="createTime"    column="create_time"    />
+    </resultMap>
+
+    <sql id="selectWxFoodVo">
+        select food_id, food_pic, food_name, food_nl, food_dbz, food_zf, food_ts, food_qw, food_gi, food_gl, food_zl, food_type, food_sp_type, food_tj_type, health_tags, create_time from wx_food
+    </sql>
+
+    <select id="selectWxFoodList" parameterType="WxFood" resultMap="WxFoodResult">
+        <include refid="selectWxFoodVo"/>
+        <where>  
+            <if test="foodId != null "> and food_id = #{foodId}</if>
+            <if test="foodPic != null  and foodPic != ''"> and food_pic = #{foodPic}</if>
+            <if test="foodName != null  and foodName != ''"> and food_name like concat('%', #{foodName}, '%')</if>
+            <if test="foodNl != null "> and food_nl = #{foodNl}</if>
+            <if test="minNl != null "> and food_nl &gt;= #{minNl}</if>
+            <if test="maxNl != null "> and food_nl &lt;= #{maxNl}</if>
+            <if test="foodDbz != null "> and food_dbz = #{foodDbz}</if>
+            <if test="foodZf != null "> and food_zf = #{foodZf}</if>
+            <if test="foodTs != null "> and food_ts = #{foodTs}</if>
+            <if test="foodQw != null "> and food_qw = #{foodQw}</if>
+            <if test="foodGi != null "> and food_gi = #{foodGi}</if>
+            <if test="foodGl != null "> and food_gl = #{foodGl}</if>
+            <if test="foodZl != null  and foodZl != ''"> and food_zl = #{foodZl}</if>
+            <if test="foodType != null  and foodType != ''"> and food_type = #{foodType}</if>
+            <if test="foodSpType != null  and foodSpType != ''"> and food_sp_type = #{foodSpType}</if>
+            <if test="foodTjType != null  and foodTjType != ''"> and food_tj_type = #{foodTjType}</if>
+            <if test="healthTag != null  and healthTag != ''"> and find_in_set(#{healthTag}, health_tags) &gt; 0</if>
+            <if test="createTime != null "> and create_time = #{createTime}</if>
+        </where>
+        ORDER BY food_nl ASC
+    </select>
+    
+    <select id="selectWxFoodByFoodId" parameterType="Long" resultMap="WxFoodResult">
+        <include refid="selectWxFoodVo"/>
+        where food_id = #{foodId}
+    </select>
+        
+    <insert id="insertWxFood" parameterType="WxFood" useGeneratedKeys="true" keyProperty="foodId">
+        insert into wx_food
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="foodPic != null">food_pic,</if>
+            <if test="foodName != null">food_name,</if>
+            <if test="foodNl != null">food_nl,</if>
+            <if test="foodDbz != null">food_dbz,</if>
+            <if test="foodZf != null">food_zf,</if>
+            <if test="foodTs != null">food_ts,</if>
+            <if test="foodQw != null">food_qw,</if>
+            <if test="foodGi != null">food_gi,</if>
+            <if test="foodGl != null">food_gl,</if>
+            <if test="foodZl != null">food_zl,</if>
+            <if test="foodType != null">food_type,</if>
+            <if test="foodSpType != null">food_sp_type,</if>
+            <if test="foodTjType != null">food_tj_type,</if>
+            <if test="healthTags != null">health_tags,</if>
+            <if test="createTime != null">create_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="foodPic != null">#{foodPic},</if>
+            <if test="foodName != null">#{foodName},</if>
+            <if test="foodNl != null">#{foodNl},</if>
+            <if test="foodDbz != null">#{foodDbz},</if>
+            <if test="foodZf != null">#{foodZf},</if>
+            <if test="foodTs != null">#{foodTs},</if>
+            <if test="foodQw != null">#{foodQw},</if>
+            <if test="foodGi != null">#{foodGi},</if>
+            <if test="foodGl != null">#{foodGl},</if>
+            <if test="foodZl != null">#{foodZl},</if>
+            <if test="foodType != null">#{foodType},</if>
+            <if test="foodSpType != null">#{foodSpType},</if>
+            <if test="foodTjType != null">#{foodTjType},</if>
+            <if test="healthTags != null">#{healthTags},</if>
+            <if test="createTime != null">#{createTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateWxFood" parameterType="WxFood">
+        update wx_food
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="foodPic != null">food_pic = #{foodPic},</if>
+            <if test="foodName != null">food_name = #{foodName},</if>
+            <if test="foodNl != null">food_nl = #{foodNl},</if>
+            <if test="foodDbz != null">food_dbz = #{foodDbz},</if>
+            <if test="foodZf != null">food_zf = #{foodZf},</if>
+            <if test="foodTs != null">food_ts = #{foodTs},</if>
+            <if test="foodQw != null">food_qw = #{foodQw},</if>
+            <if test="foodGi != null">food_gi = #{foodGi},</if>
+            <if test="foodGl != null">food_gl = #{foodGl},</if>
+            <if test="foodZl != null">food_zl = #{foodZl},</if>
+            <if test="foodType != null">food_type = #{foodType},</if>
+            <if test="foodSpType != null">food_sp_type = #{foodSpType},</if>
+            <if test="foodTjType != null">food_tj_type = #{foodTjType},</if>
+            <if test="healthTags != null">health_tags = #{healthTags},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+        </trim>
+        where food_id = #{foodId}
+    </update>
+
+    <delete id="deleteWxFoodByFoodId" parameterType="Long">
+        delete from wx_food where food_id = #{foodId}
+    </delete>
+
+    <delete id="deleteWxFoodByFoodIds" parameterType="String">
+        delete from wx_food where food_id in 
+        <foreach item="foodId" collection="array" open="(" separator="," close=")">
+            #{foodId}
+        </foreach>
+    </delete>
+</mapper>

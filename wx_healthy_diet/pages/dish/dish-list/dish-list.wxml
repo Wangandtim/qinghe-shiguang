@@ -55,12 +55,11 @@
       class="food-tile"
       url="/pages/dish/dish-details/dish-details?id={{item.dishId}}"
     >
-      <image
-        class="food-media"
-        src="{{item.dishPic ? domain + item.dishPic : '/static/brand/qinghe.png'}}"
-        mode="aspectFill"
-        lazy-load
-      ></image>
+      <dish-photo
+        photo-class="food-media"
+        source="{{item.dishPic}}"
+        label="{{item.dishName}}"
+      ></dish-photo>
       <view class="food-copy">
         <text class="food-name">{{item.dishName}}</text>
         <text class="food-energy">{{item.dishNl}} <text class="unit">千卡 / 100克</text></text>
@@ -90,7 +89,7 @@
           class="dish-for-you-card"
           url="/pages/dish/dish-details/dish-details?id={{item.dishId}}"
         >
-          <image class="dish-for-you-pic" src="{{item.picUrl}}" mode="aspectFill" lazy-load></image>
+          <dish-photo photo-class="dish-for-you-pic" source="{{item.dishPic}}" label="{{item.dishName}}"></dish-photo>
           <text class="dish-for-you-name">{{item.dishName}}</text>
           <text class="dish-for-you-meta">{{item.mealType}} · {{item.dishNl}}kcal/100g</text>
         </navigator>

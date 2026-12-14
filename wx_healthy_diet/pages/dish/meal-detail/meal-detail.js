@@ -132,9 +132,7 @@ Page({
     })
     meal.targetKcal = meal.targetKcal || target.kcal || 0
     meal.metrics = metrics
-    meal.dishes = (meal.dishes || []).map(dish => Object.assign({}, dish, {
-      picUrl: resolvePic(dish.pic)
-    }))
+    meal.dishes = meal.dishes || []
     return meal
   },
 
@@ -293,14 +291,6 @@ function formatNumber(value) {
   const n = Number(value) || 0
   const rounded = Math.round(n * 10) / 10
   return String(rounded)
-}
-
-function resolvePic(pic) {
-  const value = String(pic || '').trim()
-  if (!value) return '/static/brand/qinghe.png'
-  if (value.indexOf('/static/') === 0) return value
-  if (/^https?:\/\//.test(value)) return value
-  return value.charAt(0) === '/' ? app.globalData.domain + value : app.globalData.domain + '/' + value
 }
 
 function formatLocalDate(date) {

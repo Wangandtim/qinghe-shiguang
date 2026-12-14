@@ -112,7 +112,7 @@ test('complete profile renders three compact meal cards with targets and picture
   assert.match(plan.profileLine, /172cm/)
   assert.match(plan.profileLine, /中度/)
   assert.equal(plan.meals[0].metrics.length, 5)
-  assert.equal(plan.meals[0].dishes[0].picUrl, 'http://127.0.0.1:8090/profile/upload/a.jpg')
+  assert.equal(plan.meals[0].dishes[0].pic, '/profile/upload/a.jpg')
   assert.equal(plan.meals[2].dishes[0].roleLabel, '主菜')
   assert.equal(plan.meals[2].dishes[1].roleLabel, '配菜')
   assert.equal(plan.summary.length, 5)

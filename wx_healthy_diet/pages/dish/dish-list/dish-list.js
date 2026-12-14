@@ -2,7 +2,6 @@ const app = getApp()
 
 Page({
   data: {
-    domain: app.globalData.domain,
     mealTabs: ['全部', '早餐', '午餐', '晚餐', '加餐'],
     currentTab: 0,
     dishList: [],
@@ -71,9 +70,7 @@ Page({
           this.setData({ forYouDishes: [], forYouBatch: [], forYouBatchCount: 0 })
           return
         }
-        const rows = (res.data.rows || []).map(dish => Object.assign({}, dish, {
-          picUrl: resolvePic(dish.dishPic)
-        }))
+        const rows = res.data.rows || []
         if (!rows.length) {
           this.setData({ forYouDishes: [], forYouBatch: [], forYouBatchCount: 0 })
           return
@@ -212,9 +209,7 @@ Page({
     })
     meal.targetKcal = meal.targetKcal || target.kcal || 0
     meal.metrics = metrics
-    meal.dishes = (meal.dishes || []).map(dish => Object.assign({}, dish, {
-      picUrl: resolvePic(dish.pic)
-    }))
+    meal.dishes = meal.dishes || []
     return meal
   },
 
@@ -387,14 +382,6 @@ Page({
     }
   }
 })
-
-function resolvePic(pic) {
-  const value = String(pic || '').trim()
-  if (!value) return '/static/brand/qinghe.png'
-  if (value.indexOf('/static/') === 0) return value
-  if (/^https?:\/\//.test(value)) return value
-  return value.charAt(0) === '/' ? app.globalData.domain + value : app.globalData.domain + '/' + value
-}
 
 function formatLocalDate(date) {
   const month = date.getMonth() + 1

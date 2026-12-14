@@ -1,0 +1,10 @@
+<image
+  class="photo-class"
+  src="{{url}}"
+  mode="{{isPlaceholder ? 'aspectFit' : 'aspectFill'}}"
+  lazy-load="{{lazyLoad}}"
+  aria-label="{{label}}"
+  data-url="{{url}}"
+  binderror="usePlaceholder"
+  bindtap="previewPhoto"
+></image>

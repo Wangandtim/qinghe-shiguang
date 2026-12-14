@@ -25,7 +25,7 @@
   <block wx:if="{{activeTab === 'dish'}}">
     <block wx:for="{{dishList}}" wx:key="dishId">
       <navigator class="course-item" url="/pages/dish/dish-details/dish-details?id={{item.dishId}}">
-        <image class="course-pic" src="{{item.dishPic ? domain + item.dishPic : '/static/brand/qinghe.png'}}" mode="aspectFill"></image>
+        <dish-photo photo-class="course-pic" source="{{item.dishPic}}" label="{{item.dishName}}"></dish-photo>
         <view class="course-info">
           <text class="course">菜品名称:{{item.dishName}}</text>
           <text class="course">每100克:{{item.dishNl}}千卡 · {{item.mealType}}</text>

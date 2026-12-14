@@ -41,7 +41,7 @@
       data-dish-id="{{dish.dishId}}"
       bindtap="openDish"
     >
-      <image class="detail-dish-pic" src="{{dish.picUrl}}" mode="aspectFill" lazy-load></image>
+      <dish-photo photo-class="detail-dish-pic" source="{{dish.pic}}" label="{{dish.name}}"></dish-photo>
       <view class="detail-dish-copy">
         <view class="detail-dish-line">
           <text class="detail-dish-name">{{dish.name}}</text>

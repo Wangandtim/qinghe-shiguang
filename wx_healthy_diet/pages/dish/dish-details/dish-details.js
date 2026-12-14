@@ -2,10 +2,8 @@ const app = getApp()
 
 Page({
   data: {
-    domain: app.globalData.domain,
     dishId: '',
     dish: {},
-    dishImage: '/static/brand/qinghe.png',
     loading: false,
     error: '',
     liked: false,
@@ -34,18 +32,14 @@ Page({
       method: 'GET',
       success: res => {
         if (res.statusCode === 200 && res.data.code === 200 && res.data.data) {
-          const dish = res.data.data
-          this.setData({
-            dish,
-            dishImage: dish.dishPic ? app.globalData.domain + dish.dishPic : '/static/brand/qinghe.png'
-          })
+          this.setData({ dish: res.data.data })
           this.loadLikeStatus()
           this.loadRecommendations()
         } else {
-          this.setData({ error: '餐品不存在或暂时不可用', dishImage: '/static/brand/qinghe.png' })
+          this.setData({ error: '餐品不存在或暂时不可用' })
         }
       },
-      fail: () => this.setData({ error: '无法连接餐品服务，请检查后端是否启动', dishImage: '/static/brand/qinghe.png' }),
+      fail: () => this.setData({ error: '无法连接餐品服务，请检查后端是否启动' }),
       complete: () => this.setData({ loading: false })
     })
   },
@@ -101,10 +95,7 @@ Page({
       data: params,
       success: res => {
         if (res.statusCode !== 200 || !res.data || res.data.code !== 200) return
-        const items = res.data.data || []
-        const list = items.map(item => Object.assign({}, item, {
-          picUrl: item.dishPic ? app.globalData.domain + item.dishPic : '/static/brand/qinghe.png'
-        }))
+        const list = res.data.data || []
         const count = Math.ceil(list.length / 3)
         this.setData({
           recommendations: list,

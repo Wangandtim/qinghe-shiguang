@@ -99,7 +99,7 @@ test('dish list for-you only renders personalized data and cycles batches', () =
   assert.deepEqual(page.data.forYouBatch.map(item => item.dishId), [1, 2, 3])
   assert.equal(page.data.forYouBatchCount, 2)
   assert.equal(page.data.forYouVisible, false)
-  assert.equal(page.data.forYouBatch[0].picUrl, 'http://127.0.0.1:8090/profile/d1.jpg')
+  assert.equal(page.data.forYouBatch[0].dishPic, '/profile/d1.jpg')
 
   requests[0].complete()
   page.onReachBottom()
@@ -117,10 +117,9 @@ test('dish details handles missing id without requesting', () => {
   assert.equal(requests.length, 0)
   assert.equal(page.data.loading, false)
   assert.equal(page.data.error, '缺少餐品参数')
-  assert.equal(page.data.dishImage, '/static/brand/qinghe.png')
 })
 
-test('dish details success, fallback image and retry', () => {
+test('dish details returns dish data and supports retry', () => {
   const { page, requests } = loadPage('dish/dish-details/dish-details')
   page.onLoad({ id: '1' })
   assert.equal(requests.length, 1)
@@ -130,7 +129,7 @@ test('dish details success, fallback image and retry', () => {
   })
   requests[0].complete()
   assert.equal(page.data.dish.dishName, '牛奶燕麦粥')
-  assert.equal(page.data.dishImage, 'http://127.0.0.1:8090/profile/a.jpg')
+  assert.equal(page.data.dish.dishPic, '/profile/a.jpg')
   assert.equal(page.data.loading, false)
   const recommendCall = requests.find(item => item.url.indexOf('/wxapi/recommend/dishes/') !== -1)
   assert.ok(recommendCall)
@@ -143,7 +142,7 @@ test('dish details success, fallback image and retry', () => {
     data: { code: 200, data: { dishId: 2, dishName: '小米粥', dishPic: null } }
   })
   noPic.requests[0].complete()
-  assert.equal(noPic.page.data.dishImage, '/static/brand/qinghe.png')
+  assert.equal(noPic.page.data.dish.dishPic, null)
 
   page.retry()
   const detailCalls = requests.filter(item => item.url.indexOf('/wxapi/dish/') !== -1)
@@ -157,7 +156,6 @@ test('dish details request failure shows error and can retry', () => {
   requests[0].success({ statusCode: 200, data: { code: 500 } })
   requests[0].complete()
   assert.equal(page.data.error, '餐品不存在或暂时不可用')
-  assert.equal(page.data.dishImage, '/static/brand/qinghe.png')
   page.retry()
   assert.equal(requests.length, 2)
 })

@@ -4,11 +4,13 @@
 </cu-custom>
 
 <view class="container" wx:if="{{dish.dishId}}">
-  <image
-    class="food-pic"
-    src="{{dishImage}}"
-    mode="aspectFill"
-  ></image>
+  <dish-photo
+    photo-class="food-pic"
+    source="{{dish.dishPic}}"
+    label="{{dish.dishName}}菜品图片，点击查看大图"
+    lazy-load="{{false}}"
+    preview
+  ></dish-photo>
 
   <view class="dish-title-row">
     <text class="dish-title">{{dish.dishName}}</text>
@@ -94,7 +96,7 @@
           class="guess-card"
           url="/pages/dish/dish-details/dish-details?id={{item.dishId}}"
         >
-          <image class="guess-pic" src="{{item.picUrl}}" mode="aspectFill" lazy-load></image>
+          <dish-photo photo-class="guess-pic" source="{{item.dishPic}}" label="{{item.dishName}}"></dish-photo>
           <text class="guess-name">{{item.dishName}}</text>
           <text class="guess-meta">{{item.mealType}} · {{item.dishNl}}kcal/100g</text>
         </navigator>
